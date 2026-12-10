@@ -1,15 +1,15 @@
 <?php
 
 if ( ! defined( 'ABSPATH' ) || ! class_exists( 'WP_CLI' ) ) {
-	fwrite( STDERR, "Chạy bằng: wp eval-file scripts/content/replace-images.php <thư-mục-ảnh-cũ> <thư-mục-ảnh-mới> [--dry-run]\n" );
+	fwrite( STDERR, "Chạy bằng: wp eval-file scripts/content/replace-images.php <thư-mục-ảnh-cũ> <thư-mục-ảnh-mới> [chay-thu]\n" );
 	exit( 2 );
 }
 
 $vg_args  = $args ?? array();
-$vg_dry   = in_array( '--dry-run', $vg_args, true );
-$vg_paths = array_values( array_filter( $vg_args, static fn( $a ) => ! str_starts_with( (string) $a, '--' ) ) );
+$vg_dry   = (bool) array_intersect( array( 'chay-thu', '--dry-run' ), $vg_args );
+$vg_paths = array_values( array_filter( $vg_args, static fn( $a ) => ! str_starts_with( (string) $a, '--' ) && 'chay-thu' !== $a ) );
 if ( 2 !== count( $vg_paths ) || ! is_dir( $vg_paths[0] ) || ! is_dir( $vg_paths[1] ) ) {
-	WP_CLI::error( 'Cách dùng: wp eval-file scripts/content/replace-images.php <thư-mục-ảnh-cũ> <thư-mục-ảnh-mới> [--dry-run]' );
+	WP_CLI::error( 'Cách dùng: wp eval-file scripts/content/replace-images.php <thư-mục-ảnh-cũ> <thư-mục-ảnh-mới> [chay-thu]' );
 }
 [ $vg_old_dir, $vg_new_dir ] = array_map( static fn( $p ) => rtrim( str_replace( '\\', '/', (string) $p ), '/' ), $vg_paths );
 

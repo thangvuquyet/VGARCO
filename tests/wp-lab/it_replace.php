@@ -47,7 +47,7 @@ $run = static function ( array $args ): string {
 	return implode( "\n", WP_CLI::$lines );
 };
 
-$dry = $run( array( $old_dir, $new_dir, '--dry-run' ) );
+$dry = $run( array( $old_dir, $new_dir, 'chay-thu' ) );
 check( 'chạy thử: liệt kê ảnh Hidumi hero mà không đổi gì — ' . $dry, str_contains( $dry, $hero_name ) && wp_get_attachment_metadata( $hero_id ) === $hero_before );
 check( 'chạy thử: 109 tệp giữ nguyên, không thay ảnh nào', str_contains( $dry, 'Giữ nguyên: 109 tệp · thay: 0 ảnh' ) );
 
