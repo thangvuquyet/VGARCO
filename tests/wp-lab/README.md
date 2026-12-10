@@ -57,6 +57,8 @@ Máy chủ chạy ở `http://localhost:8080` (cố định) trong lúc chạy v
 | `admin`    | Vai trò và quyền, danh sách hồ sơ, xem, tải CV (nonce, nhật ký, header), xuất `.xlsx` an toàn công thức, xóa kèm tệp, tự xóa sau 12 tháng, cảnh báo |
 | `site`     | Trang công khai: SEO, JSON-LD, 404 theo mục, tìm kiếm REST, bộ lọc phân loại, sơ đồ trang, bề mặt tấn công (author, REST users, XML-RPC), bản dịch `.mo` |
 | `lang`     | Polylang thật: hai ngôn ngữ và cài đặt, 8 cặp trang VI ↔ DE (200, bộ chuyển trỏ thẳng, `hreflang`), `/de/` là trang chủ, không đoán ngôn ngữ trình duyệt, nhập dự án có bản Đức (nối bản dịch, chạy lại không đổi, danh mục mỗi ngôn ngữ), sao chép trường khi tạo bản dịch, cấu hình riêng cho bản Đức, màn hình quản trị |
+| `uitext`   | Trang "Chữ trên giao diện": danh mục chữ theme + plugin, chữ mặc định tiếng Đức, quyền (biên tập viên được, tác giả không), lưu và trang đổi theo, làm sạch mã, thiếu ký hiệu thì báo lỗi, về mặc định, ô của Trang hiện mờ chữ mặc định |
+| `textcov`  | Đánh dấu mọi chữ trong "Chữ trên giao diện" rồi duyệt 16 trang: mọi chữ nhìn thấy (cả `alt`, `placeholder`, `aria-label`, chữ của JS) phải đến từ đó, từ nội dung, trường của trang hoặc Cấu hình VGARCO; chữ viết cứng trong mã thì hỏng |
 | `security` | Đăng nhập qua `wp-login.php`: khóa IP và tài khoản, thông báo chung, quên mật khẩu không lộ tài khoản, báo quản trị mới, xóa cache Cloudflare |
 | `crawl`    | Duyệt mọi liên kết nội bộ: 200, tài nguyên tải được, một H1, không trùng id, ảnh có alt, không tài nguyên ngoài miền |
 

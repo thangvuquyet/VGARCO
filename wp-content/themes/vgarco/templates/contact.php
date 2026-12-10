@@ -12,8 +12,8 @@ $phone    = (string) vgarco_option( 'lien_he.dien_thoai' );
 $tel      = (string) vgarco_option( 'lien_he.dien_thoai_tel' );
 $email    = (string) vgarco_option( 'lien_he.email_chung' );
 $channels = array(
-	array( 'Zalo', (string) vgarco_option( 'mang_xa_hoi.zalo' ), 'Z' ),
-	array( 'Facebook', (string) vgarco_option( 'mang_xa_hoi.facebook' ), 'f' ),
+	array( __( 'Zalo', 'vgarco' ), (string) vgarco_option( 'mang_xa_hoi.zalo' ), 'Z' ),
+	array( __( 'Facebook', 'vgarco' ), (string) vgarco_option( 'mang_xa_hoi.facebook' ), 'f' ),
 );
 
 vgarco_breadcrumb(
@@ -84,7 +84,7 @@ vgarco_breadcrumb(
 				</div>
 				<div class="field">
 					<label for="cf-email"><?php esc_html_e( 'Email', 'vgarco' ); ?> <span aria-hidden="true">*</span></label>
-					<input id="cf-email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="200" placeholder="email@congty.vn" aria-describedby="cf-email-error">
+					<input id="cf-email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="200" placeholder="<?php esc_attr_e( 'email@congty.vn', 'vgarco' ); ?>" aria-describedby="cf-email-error">
 					<span class="field-error" id="cf-email-error"></span>
 				</div>
 				<div class="field">

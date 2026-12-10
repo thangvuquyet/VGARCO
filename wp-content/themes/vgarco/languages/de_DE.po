@@ -26,6 +26,11 @@ msgid_plural "%s dự án"
 msgstr[0] "%s Projekt"
 msgstr[1] "%s Projekte"
 
+#: wp-content/themes/vgarco/footer.php
+#, php-format
+msgid "© %s VGARCO"
+msgstr "© %s VGARCO"
+
 #: wp-content/themes/vgarco/front-page.php wp-content/themes/vgarco/template-parts/project-gallery.php
 #, php-format
 msgid "Ảnh %1$d / %2$d: %3$s"
@@ -452,6 +457,14 @@ msgstr "Brotkrumenpfad"
 #: wp-content/themes/vgarco/templates/contact.php
 msgid "Email"
 msgstr "E-Mail"
+
+#: wp-content/themes/vgarco/templates/contact.php
+msgid "email@congty.vn"
+msgstr "name@unternehmen.de"
+
+#: wp-content/themes/vgarco/footer.php wp-content/themes/vgarco/templates/contact.php
+msgid "Facebook"
+msgstr "Facebook"
 
 #: wp-content/themes/vgarco/front-page.php
 msgid "Giải pháp được kiểm soát từ ý tưởng đến hồ sơ và giai đoạn triển khai."
@@ -1443,6 +1456,10 @@ msgstr "Anforderungen"
 #, php-format
 msgid "Yêu cầu tư vấn – %s"
 msgstr "Beratungsanfrage – %s"
+
+#: wp-content/themes/vgarco/footer.php wp-content/themes/vgarco/templates/contact.php
+msgid "Zalo"
+msgstr "Zalo"
 
 #: wp-content/themes/vgarco/footer.php
 msgid "Zalo · Facebook đang cập nhật"

@@ -49,8 +49,8 @@ $facebook = (string) vgarco_option( 'mang_xa_hoi.facebook' );
 						<?php echo vgarco_icon( 'phone' ); ?>
 					</a>
 				<?php endif; ?>
-				<?php vgarco_social_item( 'Zalo', $zalo, 'Z' ); ?>
-				<?php vgarco_social_item( 'Facebook', $facebook, 'f' ); ?>
+				<?php vgarco_social_item( __( 'Zalo', 'vgarco' ), $zalo, 'Z' ); ?>
+				<?php vgarco_social_item( __( 'Facebook', 'vgarco' ), $facebook, 'f' ); ?>
 			</div>
 			<?php if ( '' !== $tel ) : ?>
 				<a class="footer-phone" href="<?php echo esc_url( 'tel:' . $tel ); ?>"><?php echo esc_html( $phone ); ?></a>
@@ -62,7 +62,7 @@ $facebook = (string) vgarco_option( 'mang_xa_hoi.facebook' );
 	</div>
 
 	<div class="footer-bottom">
-		<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> VGARCO</span>
+		<span><?php echo esc_html( sprintf( __( '© %s VGARCO', 'vgarco' ), wp_date( 'Y' ) ) ); ?></span>
 		<span><?php esc_html_e( 'VIỆT NAM · LÀO · CHLB ĐỨC', 'vgarco' ); ?></span>
 		<a href="#top">
 			<?php esc_html_e( 'Về đầu trang', 'vgarco' ); ?>
