@@ -21,7 +21,7 @@
   @include up($bp-lg) {
     display: grid;
     grid-template-columns: minmax(0, 0.36fr) 150px minmax(0, 0.64fr);
-    grid-template-rows: 558px;
+    grid-template-rows: minmax(440px, auto);
     padding-block: 18px 24px;
   }
 }
@@ -193,16 +193,12 @@
 
 .hero-frame {
   position: relative;
-  aspect-ratio: 7 / 5;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #dce1dc;
 
-  @include up($bp-tablet) {
-    aspect-ratio: 16 / 10;
-  }
-
   @include up($bp-lg) {
-    aspect-ratio: auto;
+    align-self: center;
     background: #111;
   }
 }

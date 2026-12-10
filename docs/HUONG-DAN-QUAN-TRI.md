@@ -17,7 +17,8 @@ Dành cho người biên tập và nhân sự tuyển dụng. Theo đặc tả, 
 | Lĩnh vực hoạt động | **Lĩnh vực hoạt động** | Không có trang riêng, hiện trên một trang |
 | Tin tức | **Tin tức** | Có ảnh đại diện, đoạn trích và chuyên mục |
 | Tuyển dụng | **Vị trí tuyển dụng** | Hạn nộp và trạng thái điều khiển việc nhận hồ sơ |
-| Chữ trên các trang tĩnh (trang chủ, Về công ty, Ban lãnh đạo, Phòng ban, Lĩnh vực, Liên hệ, Tuyển dụng) | **Trang** → mở trang → các ô bên dưới | Để trống thì website dùng nội dung mặc định có sẵn |
+| Chữ trên các trang tĩnh (trang chủ, Về công ty, Ban lãnh đạo, Phòng ban, Lĩnh vực, Liên hệ, Tuyển dụng) | **Trang** → mở trang → các ô bên dưới | Để trống thì website dùng chữ đang hiện mờ trong ô |
+| Mọi chữ cố định khác: nhãn, nút bấm, tiêu đề khối, thông báo, chữ ở menu và chân trang, nhãn biểu mẫu ứng tuyển, thư gửi ứng viên, tiêu đề tab | **Chữ trên giao diện** | Tìm chữ bằng ô tìm kiếm (gõ không dấu cũng được); giữ nguyên `%s`, `%d`, `{ten}` và thẻ `<em>`; ô của **Trang** được ưu tiên hơn; tab **Tiếng Đức** cho bản `/de/`. Biên tập viên và quản trị dùng được |
 | Pháp nhân, điện thoại, email, mạng xã hội, chỉ số, đối tác, mẫu thư | **Cấu hình VGARCO** | Bản tiếng Đức của các ô cần dịch ở **Cấu hình VGARCO → Bản DE** (chỉ khi đã bật tiếng Đức) |
 | Hồ sơ ứng viên | **Hồ sơ ứng tuyển** | Xem mục 5 |
 

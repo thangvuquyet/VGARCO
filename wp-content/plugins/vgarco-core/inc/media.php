@@ -24,6 +24,13 @@ add_filter(
 );
 
 add_filter(
+	'max_srcset_image_width',
+	static function (): int {
+		return 2560;
+	}
+);
+
+add_filter(
 	'big_image_size_threshold',
 	static function (): int {
 		return 2560;

@@ -7,6 +7,7 @@ $args  = array_slice( $argv, 1 );
 $paths = array_values( array_filter( $args, fn( $a ) => ! str_starts_with( $a, '--' ) ) );
 $only  = null;
 $manual = null;
+$upscale = in_array( '--phong-to', $args, true );
 foreach ( $args as $a ) {
 	if ( str_starts_with( $a, '--only=' ) ) {
 		$only = substr( $a, 7 );
@@ -20,7 +21,7 @@ foreach ( $args as $a ) {
 	}
 }
 if ( 2 !== count( $paths ) ) {
-	fwrite( STDERR, "Cách dùng: php prepare-photos.php <thư-mục-ảnh-gốc> <thư-mục-ra> [--only=<ma>] [--manual=<content/photos.json>]\n" );
+	fwrite( STDERR, "Cách dùng: php prepare-photos.php <thư-mục-ảnh-gốc> <thư-mục-ra> [--only=<ma>] [--manual=<content/photos.json>] [--phong-to]\n" );
 	exit( 2 );
 }
 [ $root, $out ] = $paths;
@@ -232,7 +233,7 @@ foreach ( $MAP as $ma => [ $dir, $exclude ] ) {
 	}
 	$entry = array( 'ma' => $ma, 'thu_muc' => $dir, 'tong_anh_goc' => count( $files ), 'vai_tro' => array(), 'thu_vien' => array() );
 
-	$do_role = function ( string $role, array $src, string $dest, ?float $ratio, ?array $frame, ?array $spec = null ) use ( &$entry ): void {
+	$do_role = function ( string $role, array $src, string $dest, ?float $ratio, ?array $frame, ?array $spec = null ) use ( &$entry, $upscale ): void {
 		$img = load_image( $src['path'] );
 		if ( ! $img ) {
 			p( "  ! không đọc được {$src['path']}" );
@@ -261,7 +262,7 @@ foreach ( $MAP as $ma => [ $dir, $exclude ] ) {
 			}
 			$crop = imagecrop( $im, array( 'x' => $x, 'y' => $y, 'width' => $cw, 'height' => $ch ) );
 			$need = $frame[0] / $cw;
-			$up   = $need > 1.05;
+			$up   = $upscale && $need > 1.05;
 			$info = array( 'tep_goc' => $src['name'], 'goc' => "{$w}x{$h}", 'cat' => "{$cw}x{$ch}+{$x}+{$y}" );
 			if ( $up ) {
 				$scale = min( $need, MAX_UPSCALE );
@@ -284,7 +285,7 @@ foreach ( $MAP as $ma => [ $dir, $exclude ] ) {
 		} else {
 			$long  = max( $w, $h );
 			$info  = array( 'tep_goc' => $src['name'], 'goc' => "{$w}x{$h}", 'loai' => $spec['loai'] ?? ( $src['camera'] ? 'cong_trinh' : 'thiet_ke' ), 'chu_thich_vi' => $spec['vi'] ?? null );
-			if ( $long < UPSCALE_BELOW ) {
+			if ( $upscale && $long < UPSCALE_BELOW ) {
 				$scale = min( GALLERY_LONG / $long, MAX_UPSCALE, 2.0 );
 				$tw    = (int) round( $w * $scale );
 				$th    = (int) round( $h * $scale );

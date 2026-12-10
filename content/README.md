@@ -84,7 +84,8 @@ công cụ không ghi đè `images.csv` đã có. Rồi nhập: `wp vgarco impor
 - `images.csv` là bảng ảnh dùng để nhập (`wp vgarco import projects ... --images=<thư-mục-masters>`), sinh ra cùng bộ ảnh master; chú thích tiếng Đức còn trống.
 - Dựng lại ảnh master từ thư mục ảnh gốc của khách:
   `php tests/wp-lab/demo/prepare-photos.php <thư-mục-ảnh-gốc> <thư-mục-ra> --manual=content/photos.json`. Ảnh gốc và ảnh master **không** nằm trong kho mã.
-- Ảnh thấp độ phân giải (14 ảnh) được phóng to và làm nét, mềm hơn ảnh gốc cùng cỡ; thay bằng ảnh gốc độ phân giải cao khi khách có.
+- Ảnh gốc nhỏ **không** bị phóng to nữa: ảnh master giữ đúng cỡ ảnh gốc (13 ảnh của Hidumi, Nhà Đại sứ, Đồn Biên phòng 214, Cục Biên phòng, Trường Lý luận Chính trị nhỏ hơn quy cách). Muốn phóng to như cách cũ thì thêm `--phong-to`. Có ảnh gốc độ phân giải cao hơn thì thay vào thư mục ảnh gốc và dựng lại.
+- Thay ảnh đã nạp lên website mà **giữ nguyên** thư viện, chú thích, thứ tự: `wp eval-file scripts/content/replace-images.php <thư-mục-master-cũ> <thư-mục-master-mới> [--dry-run]`. Công cụ so từng tệp cùng tên, tìm ảnh trên website theo SHA-1 của tệp cũ, ghi đè tệp, dựng lại các cỡ ảnh, rồi xóa cache Cloudflare. Tệp giống nhau thì bỏ qua; chạy lại không thay thêm.
 
 ### Chính sách bảo vệ dữ liệu
 

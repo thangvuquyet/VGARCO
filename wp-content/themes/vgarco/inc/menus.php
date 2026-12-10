@@ -34,6 +34,27 @@ function vgarco_taxonomy_menu_children( string $taxonomy ): array {
 	return $nodes;
 }
 
+function vgarco_menu_add_all_projects( array $tree ): array {
+	$archive = get_post_type_archive_link( 'du_an' );
+	if ( ! $archive ) {
+		return $tree;
+	}
+	$path = static fn( string $url ): string => rtrim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	foreach ( $tree as $i => $node ) {
+		if ( $path( $node['url'] ) !== $path( $archive ) || ! $node['children'] ) {
+			continue;
+		}
+		foreach ( $node['children'] as $child ) {
+			if ( $path( $child['url'] ) === $path( $archive ) ) {
+				return $tree;
+			}
+		}
+		array_unshift( $tree[ $i ]['children'], vgarco_menu_node( __( 'Tất cả dự án', 'vgarco' ), $archive, is_post_type_archive( 'du_an' ) ) );
+		break;
+	}
+	return $tree;
+}
+
 function vgarco_default_menu( string $location ): array {
 	$archive = static function ( string $post_type, string $fallback ): string {
 		$url = get_post_type_archive_link( $post_type );
@@ -102,7 +123,8 @@ function vgarco_menu_tree( string $location ): array {
 	$items   = $menu_id ? wp_get_nav_menu_items( $menu_id ) : false;
 
 	if ( empty( $items ) ) {
-		return vgarco_default_menu( $location );
+		$tree = vgarco_default_menu( $location );
+		return 'primary' === $location ? vgarco_menu_add_all_projects( $tree ) : $tree;
 	}
 
 	$by_parent = array();
@@ -120,7 +142,8 @@ function vgarco_menu_tree( string $location ): array {
 		return $nodes;
 	};
 
-	return $build( 0 );
+	$tree = $build( 0 );
+	return 'primary' === $location ? vgarco_menu_add_all_projects( $tree ) : $tree;
 }
 
 function vgarco_render_menu_link( array $node ): void {

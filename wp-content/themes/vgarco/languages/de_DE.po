@@ -986,7 +986,7 @@ msgstr "Neuen Sicherheitscode erzeugen"
 msgid "Tất cả"
 msgstr "Alle"
 
-#: wp-content/themes/vgarco/inc/models.php
+#: wp-content/themes/vgarco/inc/menus.php wp-content/themes/vgarco/inc/models.php
 msgid "Tất cả dự án"
 msgstr "Alle Projekte"
 

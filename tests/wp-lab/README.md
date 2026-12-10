@@ -62,6 +62,10 @@ Máy chủ chạy ở `http://localhost:8080` (cố định) trong lúc chạy v
 
 Thứ tự trong `run.mjs` có ý nghĩa (`import` → `seed` → các kịch bản dùng dữ liệu đó). Mỗi kịch bản chạy lại được.
 
+## Thay ảnh đã nạp: `it_replace.php` (chạy tay, sau `demo`)
+
+`php -c tests/wp-lab/.lab/php.ini tests/wp-lab/it_replace.php` chạy `scripts/content/replace-images.php` với ảnh master cũ (`vgarco-demo-photos`) và ảnh master không phóng to (`vgarco-photos-native`, đặt bằng `VG_NATIVE_PHOTOS`): chạy thử không đổi gì, thay thật giữ mã ảnh và thư viện, cỡ ảnh về đúng ảnh gốc, chạy lại không thay thêm. Sau khi chạy, website thử mang ảnh mới; chạy lại `demo` để về ảnh cũ.
+
 ## Dữ liệu minh họa: `demo` (không nằm trong lượt chạy mặc định)
 
 Website thử sau các kịch bản trên chỉ có dữ liệu tối thiểu (không ảnh, không lĩnh vực, không đối tác), nên **trông khác hẳn trang tĩnh**. Muốn xem website thử đầy đủ như trang tĩnh:

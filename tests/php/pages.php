@@ -221,6 +221,7 @@ same( 'danh mục: thẻ không có địa điểm và năm chỉ có một ô m
 same( 'danh mục: thứ tự theo "Thứ tự" chủ đầu tư đặt — thẻ đầu là Nhà Đại sứ', 'Nhà Đại sứ', trim( q( $c, '(//*[' . cls( 'catalogue-grid' ) . ']//h3)[1]' )->item( 0 )->textContent ) );
 same( 'danh mục: ảnh thẻ đầu là ảnh LCP (eager + fetchpriority=high), ảnh các thẻ sau lazy', array( 1, 18 ), array( q( $c, '//*[' . cls( 'catalogue-grid' ) . ']/article[1]//img[@loading="eager" and @fetchpriority="high"]' )->length, q( $c, '//*[' . cls( 'catalogue-grid' ) . ']/article[position() > 1]//img[@loading="lazy" and not(@fetchpriority)]' )->length ) );
 same( 'danh mục: mọi thẻ liên kết tới trang dự án', 19,q( $c, '//*[' . cls( 'catalogue-grid' ) . ']//a[starts-with(@href, "/du-an/")]' )->length );
+same( 'menu Dự án: mục đầu là "Tất cả dự án" trỏ tới danh mục, đang chọn khi ở danh mục', array( 'Tất cả dự án', 1 ), array( trim( q( $c, '(//*[' . cls( 'nav-panel' ) . ']//a[contains(@href, "/du-an")])[1]' )->item( 0 )->textContent ), q( $c, '//*[' . cls( 'nav-panel' ) . ']//a[.="Tất cả dự án" and @aria-current="page"]' )->length ) );
 same( 'danh mục: trang thuộc module "projects" (data-vg-page)', 1, q( $c, '//body[@data-vg-page="projects"]' )->length );
 
 same( 'câu chuyện: có đúng một khối', 1, q( $c, '//section[' . cls( 'project-story' ) . ']' )->length );
@@ -299,6 +300,8 @@ same( 'thư viện: có đúng một khối', 1, $g->length );
 $slides = q( $d, '//figure[@data-gallery-slide]' );
 same( 'thư viện: 2 ảnh (ngoài ảnh bìa)', 2, $slides->length );
 check( 'thư viện: chỉ ảnh đầu hiển thị, ảnh sau có hidden', 2 === $slides->length && ! $slides->item( 0 )->hasAttribute( 'hidden' ) && $slides->item( 1 )->hasAttribute( 'hidden' ) );
+check( 'ảnh bìa và ảnh thư viện mang kích thước thật (--img-w/--img-h) để không bị phóng quá cỡ', (bool) preg_match( '/^--img-w:\d+px;--img-h:\d+px$/', (string) $cover?->getAttribute( 'style' ) ) && $slides->length === q( $d, '//figure[@data-gallery-slide]/img[starts-with(@style, "--img-w:")]' )->length );
+same( 'thẻ dự án không mang kích thước thật (thẻ luôn lấp đầy khung 4:3)', 0, q( $c, '//*[' . cls( 'catalogue-grid' ) . ']//img[@style]' )->length );
 same( 'thư viện: đúng một ảnh đang chọn', 1, q( $d, '//figure[' . cls( 'gallery-slide' ) . ' and ' . cls( 'is-active' ) . ']' )->length );
 same( 'thư viện: ảnh lazy (ảnh cuối trang, không tranh băng thông với ảnh bìa)', 2, q( $d, '//figure[@data-gallery-slide]/img[@loading="lazy"]' )->length );
 check( 'thư viện: alt là chú thích + tên dự án', 'Ảnh công trình — Bảo tàng Lịch sử Quân đội nhân dân Lào' === q( $d, '(//figure[@data-gallery-slide]/img)[1]' )->item( 0 )->getAttribute( 'alt' ) );

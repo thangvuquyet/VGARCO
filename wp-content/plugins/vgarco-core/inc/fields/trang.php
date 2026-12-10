@@ -64,7 +64,7 @@ function vgarco_page_heading_field( Closure $b, string $name, string $label ): a
 		$b,
 		$name,
 		$label,
-		'Xuống dòng ở chỗ muốn ngắt. Đặt <em>...</em> quanh cụm chữ nhấn (chữ nghiêng, màu đỏ). Để trống thì dùng nội dung mặc định.'
+		'Xuống dòng ở chỗ muốn ngắt. Đặt <em>...</em> quanh cụm chữ nhấn (chữ nghiêng, màu đỏ).'
 	);
 }
 

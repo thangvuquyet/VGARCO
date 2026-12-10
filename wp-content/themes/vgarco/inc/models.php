@@ -66,6 +66,7 @@ function vgarco_image( int $id, array $args = array() ): string {
 			'alt'      => '',
 			'class'    => '',
 			'priority' => false,
+			'cap'      => false,
 		),
 		$args
 	);
@@ -88,7 +89,11 @@ function vgarco_image( int $id, array $args = array() ): string {
 		$attr['decoding']      = 'sync';
 	}
 
-	return (string) wp_get_attachment_image( $id, $args['size'], false, $attr );
+	$html = (string) wp_get_attachment_image( $id, $args['size'], false, $attr );
+	if ( $args['cap'] && preg_match( '/\swidth="(\d+)"/', $html, $w ) && preg_match( '/\sheight="(\d+)"/', $html, $h ) ) {
+		$html = (string) preg_replace( '/^<img /', sprintf( '<img style="--img-w:%dpx;--img-h:%dpx" ', (int) $w[1], (int) $h[1] ), $html, 1 );
+	}
+	return $html;
 }
 
 function vgarco_image_url( int $id, string $size = 'vg-2560' ): string {

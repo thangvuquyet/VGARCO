@@ -1,0 +1,77 @@
+.vg-ui-text .vg-ui-intro {
+	max-width: 62rem;
+	font-size: 14px;
+}
+
+.vg-ui-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+	margin: 1.25rem 0 1rem;
+}
+
+.vg-ui-group {
+	margin-bottom: 0.75rem;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+}
+
+.vg-ui-group > summary {
+	padding: 0.75rem 1rem;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.vg-ui-group-meta {
+	margin-left: 0.5rem;
+	font-weight: 400;
+	color: #646970;
+}
+
+.vg-ui-table {
+	border-width: 1px 0 0;
+}
+
+.vg-ui-table th {
+	width: 34%;
+	padding: 0.75rem 1rem;
+	font-weight: 400;
+	white-space: pre-line;
+	vertical-align: top;
+}
+
+.vg-ui-table td {
+	padding: 0.625rem 1rem;
+}
+
+.vg-ui-source {
+	display: block;
+	margin-top: 0.375rem;
+	font-size: 12px;
+	color: #646970;
+}
+
+.vg-ui-table tr[data-vg-ui-edited] th {
+	box-shadow: inset 4px 0 0 #b32025;
+}
+
+.vg-ui-reset {
+	margin-top: 0.25rem;
+	font-size: 12px;
+}
+
+.vg-ui-table tr:not([data-vg-ui-edited]) .vg-ui-reset {
+	visibility: hidden;
+}
+
+.vg-ui-error td {
+	background: #fcf0f1;
+}
+
+.vg-ui-problem {
+	margin: 0.375rem 0 0;
+	color: #b32d2e;
+	font-weight: 600;
+}

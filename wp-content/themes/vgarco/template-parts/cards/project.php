@@ -19,7 +19,7 @@ $image_id   = (int) ( $project['card_image'] ?: $project['hero_image'] );
 				array(
 					'size'     => 'vg-1200',
 					'sizes'    => ! empty( $args['arrow'] )
-						? '(min-width: 1001px) 50vw, 100vw'
+						? '(min-width: 1001px) 32vw, (min-width: 601px) 48vw, 100vw'
 						: '(min-width: 1001px) 30vw, (min-width: 701px) 45vw, 100vw',
 					'alt'      => $project['kind_label'] . ' — ' . $project['title'],
 					'priority' => ! empty( $args['priority'] ),

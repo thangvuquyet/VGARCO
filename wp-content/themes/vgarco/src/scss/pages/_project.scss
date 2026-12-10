@@ -115,14 +115,16 @@
 
 .project-detail-cover {
   position: relative;
-  height: 330px;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   background: var(--c-surface-warm);
 
   img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: min(100%, var(--img-w, 100%));
+    height: auto;
+    max-height: min(85dvh, 860px, var(--img-h, 860px));
+    object-fit: contain;
   }
 
   &::after {
@@ -150,8 +152,6 @@
   }
 
   @include up($bp-tablet) {
-    height: min(72vw, 820px);
-
     figcaption {
       right: 3.25rem;
       bottom: 1.5625rem;
@@ -364,7 +364,7 @@
   position: relative;
   height: 72vw;
   overflow: hidden;
-  background: #dfe2dc;
+  background: #171b1e;
 
   &:focus-visible {
     outline-offset: -4px;
@@ -382,6 +382,9 @@
 .gallery-slide {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
 
   &[hidden] {
@@ -395,7 +398,9 @@
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    max-width: var(--img-w, 100%);
+    max-height: var(--img-h, 100%);
+    object-fit: contain;
   }
 
   &::after {

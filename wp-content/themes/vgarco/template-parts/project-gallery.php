@@ -36,6 +36,7 @@ $label = static fn( array $item ): string => '' !== $item['caption'] ? $item['ca
 						'size'  => 'vg-1600',
 						'sizes' => '100vw',
 						'alt'   => $label( $item ) . ' — ' . $title,
+						'cap'   => true,
 					)
 				);
 				?>

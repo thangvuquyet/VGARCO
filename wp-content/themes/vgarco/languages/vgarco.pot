@@ -950,7 +950,7 @@ msgstr ""
 msgid "Tất cả"
 msgstr ""
 
-#: wp-content/themes/vgarco/inc/models.php
+#: wp-content/themes/vgarco/inc/menus.php wp-content/themes/vgarco/inc/models.php
 msgid "Tất cả dự án"
 msgstr ""
 

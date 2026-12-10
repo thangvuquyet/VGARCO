@@ -54,6 +54,7 @@ vgarco_breadcrumb(
 						'sizes'    => '100vw',
 						'alt'      => $project['kind_label'] . ' — ' . $project['title'],
 						'priority' => true,
+						'cap'      => true,
 					)
 				);
 				?>
