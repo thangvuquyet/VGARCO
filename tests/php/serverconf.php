@@ -87,6 +87,9 @@ check( 'thứ tự chọn chứng chỉ: Origin CA, rồi Let\'s Encrypt, rồi 
 check( 'cổng 80 đóng nên lời nhắc hướng tới Origin CA', str_contains( $prov, 'Origin CA' ) && str_contains( $prov, 'Cổng 80 đóng' ) );
 check( 'không đặt khóa Origin CA trong Git (đường dẫn trên máy chủ, không có khóa trong kịch bản)', ! str_contains( $prov, 'BEGIN PRIVATE KEY' ) );
 
+check( 'packages: cài cron (ảnh Ubuntu tối giản của nhà cung cấp VPS không có sẵn; thiếu thì WP-Cron không bao giờ chạy vì DISABLE_WP_CRON)', 1 === preg_match( '/PKGS=\([^)]*\bcron\b/', $prov ) );
+check( 'cron: bật dịch vụ cron trước khi ghi lịch', str_contains( $prov, "phase_on cron && {\n  log \"cron: WP-Cron thật mỗi 5 phút, làm mới IP Cloudflare hằng tuần\"\n  run systemctl enable --now cron\n" ) );
+check( 'packages: bật tự cài bản vá (ảnh của nhà cung cấp để 20auto-upgrades bằng 0)', str_contains( $prov, "ghi_tep /etc/apt/apt.conf.d/20auto-upgrades 0644 root:root <<'EOF' || true\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\nEOF" ) );
 check( 'danh sách bước của provision.sh có backup, đứng sau cron', str_contains( $prov, 'PHASE_LIST="packages,users,ssh,firewall,php,mariadb,redis,nginx,cron,backup"' ) );
 preg_match( '/phase_on backup && \{(.*?)\n\}\n/s', $prov, $bk );
 $bk = $bk[1] ?? '';

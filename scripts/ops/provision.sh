@@ -160,7 +160,7 @@ echo "Môi trường: ${ENV_NAME} | tên miền: ${DOMAIN} | người dùng PHP:
 phase_on packages && {
   log "packages: gói hệ thống"
   PKGS=(nginx php8.3-fpm php8.3-cli php8.3-mysql php8.3-gd php8.3-mbstring php8.3-xml php8.3-zip php8.3-curl php8.3-intl php8.3-redis php8.3-imagick libheif-plugin-aomenc
-    mariadb-server redis-server certbot fail2ban ufw rsyslog unattended-upgrades rsync zstd curl ca-certificates restic)
+    mariadb-server redis-server certbot fail2ban ufw rsyslog cron unattended-upgrades rsync zstd curl ca-certificates restic)
   run apt-get update -y
   run env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${PKGS[@]}"
   note "Kiểm khi chạy thật: php -m | grep -i -E 'gd|zip|fileinfo|mbstring|intl' và ghi thử một ảnh AVIF bằng Imagick (GD của Ubuntu không có AVIF; Imagick cần libheif-plugin-aomenc, gói mà --no-install-recommends bỏ; Imagick::queryFormats('AVIF') vẫn báo có khi thiếu bộ mã hóa nên không dùng làm phép thử; docs/TRIEN-KHAI.md mục 2)."
@@ -180,6 +180,10 @@ phase_on packages && {
     run mv "$WPCLI_TMP" /usr/local/bin/wp
   fi
   run systemctl enable --now unattended-upgrades
+  ghi_tep /etc/apt/apt.conf.d/20auto-upgrades 0644 root:root <<'EOF' || true
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF
   if (( MEM_MB < 7000 )) && [[ -z "$(swapon --show --noheadings 2>/dev/null)" ]]; then
     note "RAM ${MEM_MB} MB và chưa có swap: tạo /swapfile 2 GB, swappiness 10"
     run fallocate -l 2G /swapfile
@@ -498,6 +502,7 @@ EOF
 
 phase_on cron && {
   log "cron: WP-Cron thật mỗi 5 phút, làm mới IP Cloudflare hằng tuần"
+  run systemctl enable --now cron
   ghi_tep "/etc/cron.d/${SITE}" 0644 root:root <<EOF || true
 # Sinh bởi provision.sh
 PATH=/usr/local/bin:/usr/bin:/bin
