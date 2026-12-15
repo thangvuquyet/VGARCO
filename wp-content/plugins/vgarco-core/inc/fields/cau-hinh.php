@@ -124,6 +124,19 @@ function vgarco_fields_cau_hinh(): array {
 			$b( 'so', 'Con số', 'text', 'copy', array( 'instructions' => 'Ví dụ: 13' ) ),
 			$b( 'hau_to', 'Hậu tố', 'text', 'copy', array( 'instructions' => 'Ví dụ: + (để trống nếu không có)', 'maxlength' => 3 ) ),
 			$b( 'nhan', 'Nhãn', 'text', 'translate', array( 'instructions' => 'Ví dụ: Năm hình thành và phát triển' ) ),
+			$b(
+				'tu_dong',
+				'Tự đếm',
+				'select',
+				'copy',
+				array(
+					'choices'       => vgarco_metric_auto_choices(),
+					'default_value' => '',
+					'allow_null'    => 0,
+					'return_format' => 'value',
+					'instructions'  => 'Chọn một mục thì website tự tính con số, ô Con số bỏ qua.',
+				)
+			),
 		);
 	};
 

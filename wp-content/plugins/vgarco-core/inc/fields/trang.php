@@ -415,6 +415,20 @@ function vgarco_fields_page_careers(): array {
 					'instructions'  => 'Ảnh ngang rộng. Không chọn thì dùng nền tối. Chữ trắng nằm trên ảnh nên chọn ảnh không quá sáng.',
 				)
 			),
+			$b(
+				'hero_anh_doc',
+				'Phần ảnh hiện ra (theo chiều dọc)',
+				'number',
+				'copy',
+				array(
+					'min'          => 0,
+					'max'          => 100,
+					'step'         => 5,
+					'append'       => '%',
+					'placeholder'  => '70',
+					'instructions' => 'Khung đầu trang thấp hơn ảnh nên chỉ hiện một dải ảnh. 0 = lấy phần trên cùng của ảnh, 50 = phần giữa, 100 = phần dưới cùng. Tăng số để thấy phần dưới của ảnh nhiều hơn (tầng trệt, sân), giảm số để thấy phần trên (mái, bầu trời). Để trống = 70.',
+				)
+			),
 			vgarco_page_text_field( $b, 'hero_chu_thich_nho', 'Dòng nhỏ ở góc phải', 'Mặc định: VGARCO / People & Practice.' ),
 			vgarco_page_area_field( $b, 'hero_chu_thich', 'Câu ở góc phải', 'Xuống dòng ở chỗ muốn ngắt.' ),
 			vgarco_page_tab( $b, 'tab_jobs', 'Khối tìm việc' ),

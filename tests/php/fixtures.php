@@ -124,6 +124,10 @@ foreach ( $fx_empty ? array() : json_decode( (string) file_get_contents( __DIR__
 	$GLOBALS['fx']['terms'][ $id ] = array( 'loai_cong_trinh' => array( $category_slug[ $row['category'] ] ) );
 }
 
+if ( getenv( 'VG_FX_SERVICE_IMG' ) ) {
+	$GLOBALS['fx']['parents'][ (int) ( $GLOBALS['fx']['fields'][110]['anh_the'] ?? 0 ) ] = 110;
+}
+
 foreach ( $fx_empty ? array() : array(
 	array( 201, 'Tư vấn thiết kế kiến trúc', 'thiet-ke-kien-truc', 'Ý tưởng · Hồ sơ', 1, 107, 'Thiết kế quy hoạch, kiến trúc công trình, nội ngoại thất; phát triển phương án từ ý tưởng đến hồ sơ thiết kế.' ),
 	array( 204, 'Thiết kế kết cấu', 'thiet-ke-ket-cau', '', 2, 104, 'Giải pháp kết cấu cho công trình dân dụng và công nghiệp, phối hợp với kiến trúc và các bộ môn kỹ thuật.' ),
@@ -141,6 +145,7 @@ foreach ( $fx_empty ? array() : array(
 			'tom_tat_trang_chu' => $s[3],
 			'hien_trang_chu'    => '' !== $s[3] ? '1' : '0',
 			'du_an_tham_khao'   => getenv( 'VG_FX_NO_REF' ) ? 0 : $s[5],
+			'anh_minh_hoa'      => ( getenv( 'VG_FX_SERVICE_IMG' ) && 204 === $s[0] ) ? (int) ( $GLOBALS['fx']['fields'][110]['anh_the'] ?? 0 ) : 0,
 		),
 		array( 'menu_order' => $s[4], 'content' => '<p>' . htmlspecialchars( $s[6], ENT_QUOTES, 'UTF-8' ) . '</p>' )
 	);

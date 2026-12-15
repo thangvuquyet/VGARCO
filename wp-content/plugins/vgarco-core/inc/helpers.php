@@ -35,16 +35,19 @@ function vgarco_option_defaults(): array {
 				'so'     => '13',
 				'hau_to' => '+',
 				'nhan'   => __( 'Năm hình thành và phát triển', 'vgarco-core' ),
+				'tu_dong' => 'nam',
 			),
 			array(
 				'so'     => '20',
 				'hau_to' => '',
 				'nhan'   => __( 'Dự án trong hồ sơ năng lực', 'vgarco-core' ),
+				'tu_dong' => 'du_an',
 			),
 			array(
 				'so'     => '03',
 				'hau_to' => '',
 				'nhan'   => __( 'Quốc gia có dự án', 'vgarco-core' ),
+				'tu_dong' => 'quoc_gia',
 			),
 			array(
 				'so'     => '06',
@@ -57,11 +60,13 @@ function vgarco_option_defaults(): array {
 				'so'     => '13',
 				'hau_to' => '+',
 				'nhan'   => __( 'Năm hình thành và phát triển', 'vgarco-core' ),
+				'tu_dong' => 'nam',
 			),
 			array(
 				'so'     => '03',
 				'hau_to' => '',
 				'nhan'   => __( 'Quốc gia có dự án', 'vgarco-core' ),
+				'tu_dong' => 'quoc_gia',
 			),
 			array(
 				'so'     => '06',
@@ -142,4 +147,14 @@ if ( ! function_exists( 'vgarco_directions_url' ) ) {
 		$address = trim( (string) preg_replace( '/\s+/u', ' ', (string) vgarco_option( 'phap_nhan.dia_chi_van_phong' ) ) );
 		return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $address );
 	}
+}
+
+function vgarco_metric_auto_choices(): array {
+	return array(
+		''         => 'Không, dùng ô Con số',
+		'nam'      => 'Số năm kể từ ngày thành lập 19/08/2013',
+		'du_an'    => 'Số dự án đang hiển thị',
+		'quoc_gia' => 'Số quốc gia có dự án',
+		'linh_vuc' => 'Số lĩnh vực hoạt động',
+	);
 }

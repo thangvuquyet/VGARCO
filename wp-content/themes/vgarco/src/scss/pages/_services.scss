@@ -74,15 +74,16 @@
 
   @include up($bp-desk) {
     &:has(.service-image) {
-      grid-template-columns: 0.74fr 1fr;
-      gap: 5.3125rem;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 4rem;
     }
   }
 }
 
 .service-image {
   position: relative;
-  aspect-ratio: 1.27 / 1;
+  align-self: start;
+  aspect-ratio: var(--ratio, 1.6);
   margin: 0;
   overflow: hidden;
   background: #2a302c;
@@ -131,8 +132,8 @@
   }
 
   @include up($bp-tablet) {
-    aspect-ratio: auto;
-    min-height: 28.125rem;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
 
     figcaption {
       right: 1.6875rem;

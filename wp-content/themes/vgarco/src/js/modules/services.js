@@ -6,6 +6,7 @@ export default function initServices() {
 
 	const items = [ ...root.querySelectorAll( '.service-item' ) ];
 	const image = root.querySelector( '[data-service-image]' );
+	const figure = root.querySelector( '[data-service-figure]' );
 	const title = root.querySelector( '[data-service-title]' );
 	const number = root.querySelector( '[data-service-number]' );
 
@@ -16,6 +17,9 @@ export default function initServices() {
 		image.src = item.dataset.image;
 		image.removeAttribute( 'srcset' );
 		image.alt = item.dataset.alt ?? '';
+		if ( figure && item.dataset.ratio ) {
+			figure.style.setProperty( '--ratio', item.dataset.ratio );
+		}
 		if ( title ) {
 			title.textContent = item.dataset.ref ?? '';
 		}

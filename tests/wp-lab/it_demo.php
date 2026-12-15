@@ -170,7 +170,7 @@ $partner_imgs = preg_match_all( '/<img[^>]*class="partner-logo-img"[^>]*>/', $ho
 check( 'trang chủ: dải đối tác hiện logo thật của các đơn vị đã có logo (mỗi logo hai lần vì dải lặp), còn lại là vòng tròn viết tắt', 2 * $partner_logos === $partner_imgs && substr_count( $home_partners['body'], 'class="partner-monogram"' ) === 2 * ( 5 - $partner_logos ) );
 check( 'trang chủ: ảnh logo đối tác có mô tả là tên đơn vị', 0 === $partner_imgs || str_contains( implode( '', $partner_match[0] ), 'alt="FBN Studio"' ) );
 $careers = http( 'GET', '/tuyen-dung/' );
-$career_img = 1 === preg_match( '/<section class="career-intro on-dark">\s*(<img[^>]+>)/', $careers['body'], $career_match ) ? $career_match[1] : '';
+$career_img = 1 === preg_match( '/<section class="career-intro on-dark"[^>]*>\s*(<img[^>]+>)/', $careers['body'], $career_match ) ? $career_match[1] : '';
 check( 'trang Tuyển dụng: đầu trang có ảnh nền thật (ảnh đứng trước khối chữ, ảnh trang trí alt rỗng)', 200 === $careers['status'] && str_contains( $career_img, 'class="career-intro-bg"' ) && str_contains( $career_img, 'tuyen-dung-anh-nen' ) && str_contains( $career_img, 'alt=""' ) );
 
 finish();

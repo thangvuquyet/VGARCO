@@ -218,7 +218,12 @@ same( 'danh mục: mục cuối của đường dẫn có aria-current và khôn
 same( 'danh mục: vòng tròn mũi tên ở mọi thẻ là trang trí, ẩn khỏi trình đọc màn hình', 19, q( $c, '//*[' . cls( 'circle-arrow' ) . ' and @aria-hidden="true"]' )->length );
 same( 'danh mục: nhãn loại ảnh ở mọi thẻ', 19, q( $c, '//*[' . cls( 'catalogue-grid' ) . ']//*[' . cls( 'image-label' ) . ']' )->length );
 same( 'danh mục: thẻ không có địa điểm và năm chỉ có một ô meta (không ô trống) — "Nhà Đại sứ"', 1, q( $c, '//article[.//h3[.="Nhà Đại sứ"]]//*[' . cls( 'project-meta' ) . ']/span' )->length );
-same( 'danh mục: thứ tự theo "Thứ tự" chủ đầu tư đặt — thẻ đầu là Nhà Đại sứ', 'Nhà Đại sứ', trim( q( $c, '(//*[' . cls( 'catalogue-grid' ) . ']//h3)[1]' )->item( 0 )->textContent ) );
+$card_years = array_map( static fn( $a ) => preg_match( '/\b(19|20)\d{2}\b/', $a->textContent, $m ) ? (int) $m[0] : PHP_INT_MAX, iterator_to_array( q( $c, '//*[' . cls( 'catalogue-grid' ) . ']//article' ) ) );
+$sorted     = $card_years;
+sort( $sorted );
+same( 'danh mục: xếp theo năm từ cũ đến mới (góp ý khách 14/12)', $sorted, $card_years );
+$card_names = array_map( static fn( $h ) => trim( $h->textContent ), iterator_to_array( q( $c, '//*[' . cls( 'catalogue-grid' ) . ']//h3' ) ) );
+check( 'danh mục: dự án không ghi năm (Nhà Đại sứ) đứng sau mọi dự án có năm', false !== array_search( 'Nhà Đại sứ', $card_names, true ) && array_search( 'Nhà Đại sứ', $card_names, true ) > max( array_keys( array_filter( $card_years, static fn( $y ) => PHP_INT_MAX !== $y ) ) ) );
 same( 'danh mục: ảnh thẻ đầu là ảnh LCP (eager + fetchpriority=high), ảnh các thẻ sau lazy', array( 1, 18 ), array( q( $c, '//*[' . cls( 'catalogue-grid' ) . ']/article[1]//img[@loading="eager" and @fetchpriority="high"]' )->length, q( $c, '//*[' . cls( 'catalogue-grid' ) . ']/article[position() > 1]//img[@loading="lazy" and not(@fetchpriority)]' )->length ) );
 same( 'danh mục: mọi thẻ liên kết tới trang dự án', 19,q( $c, '//*[' . cls( 'catalogue-grid' ) . ']//a[starts-with(@href, "/du-an/")]' )->length );
 same( 'menu Dự án: mục đầu là "Tất cả dự án" trỏ tới danh mục, đang chọn khi ở danh mục', array( 'Tất cả dự án', 1 ), array( trim( q( $c, '(//*[' . cls( 'nav-panel' ) . ']//a[contains(@href, "/du-an")])[1]' )->item( 0 )->textContent ), q( $c, '//*[' . cls( 'nav-panel' ) . ']//a[.="Tất cả dự án" and @aria-current="page"]' )->length ) );
@@ -415,6 +420,8 @@ same( 'lãnh đạo: đơn vị nhập riêng thắng tên công ty', 'Đơn v�
 same( 'lãnh đạo: thành viên không có vai trò/trọng tâm thì ẩn khối đó (không ô trống)', array( 1, 1 ), array( q( $lo, '//section[' . cls( 'leadership-content' ) . ']//p[' . cls( 'leadership-note' ) . ']' )->length, q( $lo, '//section[' . cls( 'leadership-content' ) . ']//div[' . cls( 'leader-statement' ) . ']' )->length ) );
 same( 'an toàn: <b> trong họ tên hiển thị nguyên văn, không thành thẻ', 0, q( $lo, '//main//b' )->length );
 same( 'lãnh đạo: nhập một nguyên tắc thì chỉ hiện một', 1, q( $lo, '//div[' . cls( 'leadership-principle-grid' ) . ']/article' )->length );
+same( 'lãnh đạo: lưới nguyên tắc biết số mục để dàn đều (3 mục thành 3 cột)', '1', q( $lo, '//div[' . cls( 'leadership-principle-grid' ) . ']' )->item( 0 )->getAttribute( 'data-count' ) );
+check( 'SCSS: Hành trình và Nguyên tắc có 3 mục thì 3 cột ở màn rộng; năm dài thì xếp chồng ở điện thoại', str_contains( (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/src/scss/pages/_about.scss' ), "&[data-count=\"3\"] {\n      grid-template-columns: repeat(3, minmax(0, 1fr));" ) && str_contains( (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/src/scss/pages/_about.scss' ), '&.has-long li {' ) && str_contains( (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/src/scss/pages/_leadership.scss' ), "&[data-count=\"3\"] {\n      grid-template-columns: repeat(3, minmax(0, 1fr));" ) );
 
 $d2 = render( 'templates/departments', false, 'vi', array( 'VG_FX_ID' => '503' ) );
 common_checks( $d2, 'phòng ban' );
@@ -438,6 +445,12 @@ $fig = q( $s, '//figure[' . cls( 'service-image' ) . ']' );
 same( 'lĩnh vực: khung ảnh hiển thị sẵn dự án tham khảo của nhóm đầu, ghi rõ là ảnh tham khảo', array( 1, 'Phối cảnh thiết kế — Biệt thự tại Niedernhausen', 'Hình ảnh dự án tham khảo' ), array( $fig->length, q( $s, '//figure[' . cls( 'service-image' ) . ']/img' )->item( 0 )->getAttribute( 'alt' ), trim( q( $s, '//figure[' . cls( 'service-image' ) . ']//small' )->item( 0 )->textContent ) ) );
 check( 'lĩnh vực: nhóm có dự án tham khảo mang địa chỉ ảnh, tên và số thứ tự cho JS', 6 === q( $s, '//details[@data-image and @data-alt and @data-ref and @data-number]' )->length );
 check( 'lĩnh vực: liên kết từ trang chủ (#neo) trỏ tới đúng nhóm có mặt trên trang', 3 === count( array_filter( array( 'thiet-ke-kien-truc', 'lap-du-an-quan-ly-du-an', 'giam-sat-thi-cong' ), static fn( $a ) => 1 === q( $x, '//section[' . cls( 'service-preview-list' ) . ' or ' . cls( 'home-services' ) . ']//a[substring(@href, string-length(@href) - string-length("#' . $a . '") + 1) = "#' . $a . '"]' )->length ) ) );
+
+same( 'lĩnh vực: khung ảnh theo đúng tỷ lệ ảnh (hiện trọn ảnh), mỗi nhóm mang tỷ lệ cho JS', array( '--ratio:1.8', 6 ), array( q( $s, '//figure[' . cls( 'service-image' ) . ']' )->item( 0 )->getAttribute( 'style' ), q( $s, '//details[@data-ratio="1.8"]' )->length ) );
+$si  = render( 'templates/services', false, 'vi', array( 'VG_FX_ID' => '504', 'VG_FX_SERVICE_IMG' => '1' ) );
+$att = static fn( string $anchor, string $name ): string => (string) q( $si, '//details[@id="' . $anchor . '"]' )->item( 0 )?->getAttribute( $name );
+check( 'lĩnh vực: ô Ảnh minh họa thay ảnh của dự án tham khảo, chú thích lấy tên dự án chứa ảnh', '' !== $att( 'thiet-ke-ket-cau', 'data-image' ) && $att( 'thiet-ke-ket-cau', 'data-image' ) === $att( 'ha-tang-canh-quan-co-dien', 'data-image' ) && $att( 'thiet-ke-ket-cau', 'data-ref' ) === $att( 'ha-tang-canh-quan-co-dien', 'data-ref' ) && $att( 'thiet-ke-ket-cau', 'data-ref' ) !== $att( 'thiet-ke-ket-cau', 'id' ) );
+check( 'lĩnh vực: nhóm không chọn Ảnh minh họa giữ ảnh dự án tham khảo', $att( 'thiet-ke-kien-truc', 'data-image' ) !== $att( 'thiet-ke-ket-cau', 'data-image' ) );
 
 $sn = render( 'templates/services', false, 'vi', array( 'VG_FX_ID' => '504', 'VG_FX_NO_REF' => '1' ) );
 same( 'lĩnh vực: không nhóm nào có dự án tham khảo thì ẩn khung ảnh, danh sách vẫn đủ', array( 0, 6 ), array( q( $sn, '//figure[' . cls( 'service-image' ) . ']' )->length, q( $sn, '//details[' . cls( 'service-item' ) . ']' )->length ) );
@@ -544,6 +557,7 @@ check( 'tuyển dụng: khối "Chưa thấy vị trí phù hợp?" có liên k�
 same( 'tuyển dụng: chưa chọn ảnh nền thì khối đầu trang không có ảnh (nền tối, chữ vẫn đọc được)', 0, q( $j, '//section[' . cls( 'career-intro' ) . ']//img' )->length );
 $jp  = render( 'templates/careers', false, 'vi', array( 'VG_FX_ID' => '506', 'VG_FX_PAGE_FULL' => '1' ) );
 $jbg = q( $jp, '//section[' . cls( 'career-intro' ) . ']/img[' . cls( 'career-intro-bg' ) . ']' )->item( 0 );
+same( 'tuyển dụng: khối đầu trang mang phần ảnh theo chiều dọc, mặc định 70%', '--pos-y:70%', q( $jp, '//section[' . cls( 'career-intro' ) . ']' )->item( 0 )->getAttribute( 'style' ) );
 common_checks( $jp, 'tuyển dụng có ảnh nền' );
 check( 'tuyển dụng: ảnh nền nằm đầu khối đầu trang (trước khối chữ), là ảnh trang trí alt rỗng và là ảnh LCP (eager + fetchpriority=high)', null !== $jbg && '' === $jbg->getAttribute( 'alt' ) && 'eager' === $jbg->getAttribute( 'loading' ) && 'high' === $jbg->getAttribute( 'fetchpriority' ) && 1 === q( $jp, '//section[' . cls( 'career-intro' ) . ']/img[' . cls( 'career-intro-bg' ) . ']/following-sibling::div[' . cls( 'career-intro-inner' ) . ']' )->length );
 same( 'tuyển dụng có ảnh nền: tiêu đề và câu góc phải vẫn đủ', array( 1, 1 ), array( q( $jp, '//section[' . cls( 'career-intro' ) . ']//h1[count(br)=1 and count(em)=1]' )->length, q( $jp, '//section[' . cls( 'career-intro' ) . ']//div[' . cls( 'career-intro-caption' ) . ']/strong[count(br)=1]' )->length ) );
@@ -677,7 +691,7 @@ $careers_scss = (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/sr
 check( 'SCSS: chữ trắng của ô đồng ý chỉ áp dụng trong biểu mẫu liên hệ (nền tối), không toàn cục — nếu không ô đồng ý ở biểu mẫu ứng tuyển (nền sáng) thành chữ trắng trên nền trắng', 1 === preg_match( '/^\.contact-form \.consent-label \{/m', $contact_scss ) && 0 === preg_match( '/^\.consent-label \{/m', $contact_scss ) );
 check( 'SCSS: ô đồng ý ở biểu mẫu ứng tuyển có màu chữ tối tường minh', 1 === preg_match( '/\.job-apply-form \.consent-label \{[^}]*color: var\(--c-ink\);/s', $careers_scss ) );
 check( 'SCSS: nền khối đầu trang Tuyển dụng — lớp phủ tối dần từ trái sang phải đúng bản thiết kế (82% → 66% → 28% → 16%)', str_contains( $careers_scss, 'linear-gradient(90deg, rgb(10 15 12 / 82%) 0%, rgb(10 15 12 / 66%) 42%, rgb(10 15 12 / 28%) 72%, rgb(10 15 12 / 16%) 100%)' ) );
-check( 'SCSS: ảnh nền Tuyển dụng lấy tâm 46% theo chiều dọc ở màn rộng, giữa ảnh ở máy tính bảng, lệch 58% ở điện thoại (bản thiết kế)', 1 === preg_match( '/object-position: 58% center;\s*@include up\(\$bp-tablet\) \{\s*object-position: center;\s*\}\s*@include up\(\$bp-job\) \{\s*object-position: center 46%;/', $careers_scss ) );
+check( 'SCSS: ảnh nền Tuyển dụng lấy phần ảnh theo chiều dọc từ ô quản trị (mặc định 70%), lệch 58% ngang ở điện thoại', 1 === preg_match( '/object-position: 58% var\(--pos-y, 70%\);\s*@include up\(\$bp-tablet\) \{\s*object-position: center var\(--pos-y, 70%\);/', $careers_scss ) );
 check( 'SCSS: khối chữ đầu trang Tuyển dụng căn theo cột nội dung chung (.wrap), không ép sát mép màn hình', 1 === preg_match( '/\.career-intro-inner \{\s*position: relative;\s*z-index: 2;\s*\.eyebrow \{/', $careers_scss ) && 1 === preg_match( '/\.career-intro \{[^}]*padding-block: 1\.875rem 1\.5rem;/s', $careers_scss ) );
 check( 'SCSS: chữ đầu trang Tuyển dụng có bóng chữ nhẹ để đọc được trên ảnh (tiêu đề 18%, câu góc phải 35%)', str_contains( $careers_scss, 'text-shadow: 0 2px 18px rgb(0 0 0 / 18%);' ) && str_contains( $careers_scss, 'text-shadow: 0 1px 12px rgb(0 0 0 / 35%);' ) );
 

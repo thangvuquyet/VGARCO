@@ -14,12 +14,12 @@ Dành cho người biên tập và nhân sự tuyển dụng. Theo đặc tả, 
 | Muốn sửa | Vào menu | Ghi chú |
 |---|---|---|
 | Một dự án | **Dự án** | Danh mục dự án, trang chi tiết, tìm kiếm, trang chủ lấy từ đây |
-| Lĩnh vực hoạt động | **Lĩnh vực hoạt động** | Không có trang riêng, hiện trên một trang |
+| Lĩnh vực hoạt động | **Lĩnh vực hoạt động** | Không có trang riêng, hiện trên một trang. Ô **Ảnh minh họa** chọn ảnh riêng cho từng mục; ảnh hiện trọn khung, không bị cắt. Để trống thì dùng ảnh thẻ của dự án tham khảo |
 | Tin tức | **Tin tức** | Có ảnh đại diện, đoạn trích và chuyên mục |
 | Tuyển dụng | **Vị trí tuyển dụng** | Hạn nộp và trạng thái điều khiển việc nhận hồ sơ |
 | Chữ trên các trang tĩnh (trang chủ, Về công ty, Ban lãnh đạo, Phòng ban, Lĩnh vực, Liên hệ, Tuyển dụng) | **Trang** → mở trang → các ô bên dưới | Để trống thì website dùng chữ đang hiện mờ trong ô |
 | Mọi chữ cố định khác: nhãn, nút bấm, tiêu đề khối, thông báo, chữ ở menu và chân trang, nhãn biểu mẫu ứng tuyển, thư gửi ứng viên, tiêu đề tab | **Chữ trên giao diện** | Tìm chữ bằng ô tìm kiếm (gõ không dấu cũng được); giữ nguyên `%s`, `%d`, `{ten}` và thẻ `<em>`; ô của **Trang** được ưu tiên hơn; tab **Tiếng Đức** cho bản `/de/`. Biên tập viên và quản trị dùng được |
-| Pháp nhân, điện thoại, email, mạng xã hội, chỉ số, đối tác, mẫu thư | **Cấu hình VGARCO** | Bản tiếng Đức của các ô cần dịch ở **Cấu hình VGARCO → Bản DE** (chỉ khi đã bật tiếng Đức) |
+| Pháp nhân, điện thoại, email, mạng xã hội, chỉ số, đối tác, mẫu thư | **Cấu hình VGARCO** | Ở mỗi chỉ số, ô **Tự đếm** cho website tự tính con số (số năm từ ngày thành lập, số dự án đang hiển thị, số quốc gia có dự án, số lĩnh vực); khi đã chọn thì ô Con số bỏ qua.  Bản tiếng Đức của các ô cần dịch ở **Cấu hình VGARCO → Bản DE** (chỉ khi đã bật tiếng Đức) |
 | Hồ sơ ứng viên | **Hồ sơ ứng tuyển** | Xem mục 5 |
 
 ## 3. Thêm hoặc sửa một dự án
@@ -30,13 +30,14 @@ Dành cho người biên tập và nhân sự tuyển dụng. Theo đặc tả, 
 4. **Chủ đầu tư, Đối tác**: chỉ hiện khi bật **Được phép công bố chủ đầu tư và đối tác**. Chỉ bật khi chủ đầu tư đã đồng ý bằng văn bản.
 5. Ảnh (bắt buộc: ảnh đầu trang 21:9 và ảnh thẻ 4:3; ảnh trình chiếu 16:9 chỉ cần cho dự án "Nổi bật"). Dùng đúng tỉ lệ ghi ở từng ô; ảnh tải lên được tự nén, gỡ vị trí GPS, thư viện tối đa 15 ảnh, có thể kéo để đổi thứ tự.
 6. Chọn **Loại công trình** ở khung bên phải (một hoặc hai loại).
-7. **Thứ tự** (khung Thuộc tính): số nhỏ hiện trước.
+7. **Thứ tự** (khung Thuộc tính): số nhỏ hiện trước ở trang chủ. Trang **Tất cả dự án** tự xếp theo ô Thời gian, cũ trước mới sau; dự án chưa ghi thời gian đứng cuối.
 8. **Nổi bật** (tối đa 5, hiện ở trình chiếu đầu trang chủ) và **Tiêu biểu** (3 thẻ trên trang chủ) chỉ là cờ; trang chủ lấy theo thứ tự.
 9. Bấm **Lưu nháp** để kiểm tra bằng Xem trước, rồi **Xuất bản**. Dự án mới nhập hàng loạt luôn ở trạng thái nháp.
 
 ## 4. Tin tức và tuyển dụng
 
 - **Tin tức:** tiêu đề, nội dung, ảnh đại diện (kèm chú thích ảnh để làm văn bản thay thế), đoạn dẫn, chuyên mục. Khối tin trên trang chủ tự ẩn khi chưa có bài.
+- **Ảnh đầu trang Tuyển dụng:** ở **Trang → Tuyển dụng**, ô **Phần ảnh hiện ra (theo chiều dọc)** chọn phần ảnh được giữ lại khi khung cắt ảnh: 0 là mép trên, 50 là giữa, 100 là mép dưới. Tăng số để thấy phần dưới của ảnh nhiều hơn (tầng trệt, sân), giảm số để thấy phần trên (mái, bầu trời). Để trống là 70.
 - **Vị trí tuyển dụng:** điền loại hình, mô tả, công việc chính, yêu cầu, quyền lợi (mỗi dòng một mục). **Trạng thái = Đã đóng** dừng nhận hồ sơ ngay; **Hạn nộp** làm website tự ngừng nhận sau ngày đó. Chọn nơi làm việc và phòng ban ở khung bên phải.
 - Trước khi đưa vị trí thật lên, **xóa các vị trí và bài tin mẫu** (đang có để thử).
 

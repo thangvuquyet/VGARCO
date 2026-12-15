@@ -10,26 +10,15 @@ get_header();
 $id       = (int) get_queried_object_id();
 $services = vgarco_services();
 
-$first_ref   = null;
+$first       = null;
 $first_index = 0;
 foreach ( $services as $index => $service ) {
-	if ( $service['reference'] ) {
-		$first_ref   = $service['reference'];
+	if ( $service['media'] ) {
+		$first       = $service['media'];
 		$first_index = $index;
 		break;
 	}
 }
-
-$ref_data = static function ( ?array $ref ): array {
-	if ( ! $ref ) {
-		return array( 'image' => 0, 'alt' => '', 'title' => '' );
-	}
-	return array(
-		'image' => (int) ( $ref['card_image'] ?: $ref['hero_image'] ),
-		'alt'   => $ref['kind_label'] . ' — ' . $ref['title'],
-		'title' => $ref['title'],
-	);
-};
 
 vgarco_breadcrumb(
 	array(
@@ -51,15 +40,14 @@ vgarco_breadcrumb(
 
 		<?php if ( $services ) : ?>
 			<div class="services-body" data-services>
-				<?php $first = $ref_data( $first_ref ); ?>
-				<?php if ( $first['image'] > 0 ) : ?>
-					<figure class="service-image">
+				<?php if ( $first ) : ?>
+					<figure class="service-image" style="--ratio:<?php echo esc_attr( (string) $first['ratio'] ); ?>" data-service-figure>
 						<?php
 						echo vgarco_image(
 							$first['image'],
 							array(
 								'size'  => 'vg-1200',
-								'sizes' => '(min-width: 1000px) 38vw, 100vw',
+								'sizes' => '(min-width: 1000px) 46vw, 100vw',
 								'alt'   => $first['alt'],
 								'attr'  => array( 'data-service-image' => '' ),
 							)
@@ -74,13 +62,14 @@ vgarco_breadcrumb(
 
 				<div class="service-list">
 					<?php foreach ( $services as $i => $service ) : ?>
-						<?php $ref = $ref_data( $service['reference'] ); ?>
+						<?php $media = $service['media']; ?>
 						<details class="service-item" id="<?php echo esc_attr( $service['anchor'] ); ?>"<?php echo 0 === $i ? ' open' : ''; ?>
 							data-number="<?php echo esc_attr( vgarco_pad( $i + 1 ) ); ?>"
-							<?php if ( $ref['image'] > 0 ) : ?>
-								data-image="<?php echo esc_url( vgarco_image_url( $ref['image'], 'vg-1200' ) ); ?>"
-								data-alt="<?php echo esc_attr( $ref['alt'] ); ?>"
-								data-ref="<?php echo esc_attr( $ref['title'] ); ?>"
+							<?php if ( $media ) : ?>
+								data-image="<?php echo esc_url( vgarco_image_url( $media['image'], 'vg-1200' ) ); ?>"
+								data-alt="<?php echo esc_attr( $media['alt'] ); ?>"
+								data-ref="<?php echo esc_attr( $media['title'] ); ?>"
+								data-ratio="<?php echo esc_attr( (string) $media['ratio'] ); ?>"
 							<?php endif; ?>>
 							<summary>
 								<span class="num" aria-hidden="true"><?php echo esc_html( vgarco_pad( $i + 1 ) ); ?></span>

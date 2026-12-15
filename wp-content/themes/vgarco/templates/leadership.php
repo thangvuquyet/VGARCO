@@ -109,7 +109,7 @@ vgarco_breadcrumb(
 <?php if ( $principles ) : ?>
 	<section class="wrap leadership-principles" aria-labelledby="principles-title">
 		<p class="eyebrow" id="principles-title"><?php esc_html_e( 'Nguyên tắc làm việc', 'vgarco' ); ?></p>
-		<div class="leadership-principle-grid">
+		<div class="leadership-principle-grid" data-count="<?php echo esc_attr( (string) min( 4, count( $principles ) ) ); ?>">
 			<?php foreach ( $principles as $i => $principle ) : ?>
 				<article>
 					<span aria-hidden="true"><?php echo esc_html( vgarco_pad( $i + 1 ) ); ?></span>

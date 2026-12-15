@@ -55,6 +55,18 @@ function vgarco_fields_linh_vuc(): array {
 					'instructions'  => 'Ảnh và tên dự án này hiển thị cạnh mô tả lĩnh vực, ghi rõ là hình ảnh dự án tham khảo (không khẳng định VGARCO thực hiện mọi vai trò tại công trình).',
 				)
 			),
+			$f(
+				'anh_minh_hoa',
+				'Ảnh minh họa',
+				'image',
+				'copy',
+				array(
+					'return_format' => 'id',
+					'preview_size'  => 'medium',
+					'library'       => 'all',
+					'instructions'  => 'Không bắt buộc. Chọn một ảnh bất kỳ trong thư viện để thay ảnh của dự án tham khảo. Ảnh hiện trọn, không bị cắt. Ảnh được tải lên trong dự án nào thì tên dự án đó hiện dưới ảnh; ảnh không thuộc dự án nào thì hiện tên dự án tham khảo.',
+				)
+			),
 		),
 		'location'              => vgarco_location_post_type( 'linh_vuc' ),
 		'menu_order'            => 0,

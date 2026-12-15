@@ -441,6 +441,14 @@
     border-top: 1px solid rgb(255 255 255 / 31%);
   }
 
+  &.has-long li {
+    display: block;
+
+    .timeline-meta {
+      margin-top: 1rem;
+    }
+  }
+
   .timeline-year {
     font-size: 1.75rem;
     line-height: 1;
@@ -501,6 +509,10 @@
   @include up($bp-desk) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2.1875rem;
+
+    &[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
     .timeline-year {
       font-size: min(3.8vw, 3.375rem);

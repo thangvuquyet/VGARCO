@@ -23,6 +23,8 @@ $jobs   = vgarco_filter_jobs( $all, $query, $loc, $dept );
 $active = '' !== trim( $query ) || '' !== $loc || '' !== $dept;
 $mail   = (string) ( vgarco_option( 'lien_he.email_tuyen_dung' ) ?: vgarco_option( 'lien_he.email_chung' ) );
 $hero   = vgarco_field_image( 'hero_anh', $id );
+$hero_y = get_field( 'hero_anh_doc', $id );
+$hero_y = is_numeric( $hero_y ) ? max( 0, min( 100, (int) $hero_y ) ) : 70;
 
 vgarco_breadcrumb(
 	array(
@@ -32,7 +34,7 @@ vgarco_breadcrumb(
 );
 ?>
 
-<section class="career-intro on-dark">
+<section class="career-intro on-dark" style="--pos-y:<?php echo esc_attr( (string) $hero_y ); ?>%">
 	<?php if ( $hero > 0 ) : ?>
 		<?php
 		echo vgarco_image(

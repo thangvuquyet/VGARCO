@@ -126,6 +126,15 @@ function wp_get_attachment_image_src( $id, $size = 'thumbnail' ) {
 	$url = wp_get_attachment_image_url( $id, $size );
 	return $url ? array( 'https://vgarco.test' . $url, 1200, 800 ) : false;
 }
+function wp_get_attachment_metadata( $id ) {
+	return wp_get_attachment_image_url( $id ) ? array( 'width' => 1800, 'height' => 1000 ) : false;
+}
+function wp_attachment_is_image( $id ) {
+	return (bool) wp_get_attachment_image_url( $id );
+}
+function wp_get_post_parent_id( $id ) {
+	return (int) ( $GLOBALS['fx']['parents'][ $id ] ?? 0 );
+}
 function wp_get_document_title() {
 	$parts = apply_filters( 'document_title_parts', array( 'title' => fx_base_title(), 'site' => 'VGARCO' ) );
 	return implode( ' ' . apply_filters( 'document_title_separator', '-' ) . ' ', array_filter( $parts ) );
@@ -340,6 +349,7 @@ function the_excerpt() {
 
 require_once __DIR__ . '/fixtures.php';
 require_once VGARCO_CORE_DIR . 'inc/helpers.php';
+require_once THEME . '/inc/models-lib.php';
 require_once THEME . '/inc/models.php';
 require_once THEME . '/inc/content.php';
 require_once VGARCO_CORE_DIR . 'inc/careers/jobs.php';

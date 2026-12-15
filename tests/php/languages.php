@@ -96,24 +96,24 @@ same( 'sao chép: không trùng khóa', count( $metas ), count( array_unique( $m
 
 $entry = $rules['chi_so_trang_chu'];
 $vi    = array(
-	array( 'so' => '13', 'hau_to' => '+', 'nhan' => 'Năm hình thành' ),
-	array( 'so' => '30', 'hau_to' => '', 'nhan' => 'Dự án' ),
+	array( 'so' => '13', 'hau_to' => '+', 'nhan' => 'Năm hình thành', 'tu_dong' => 'nam' ),
+	array( 'so' => '30', 'hau_to' => '', 'nhan' => 'Dự án', 'tu_dong' => '' ),
 );
 $de    = array(
 	array( 'nhan' => 'Jahre' ),
 	array( 'nhan' => 'Projekte' ),
 );
 same(
-	'gộp bản dịch: trường lặp lấy số từ bản gốc, nhãn từ bản dịch',
+	'gộp bản dịch: trường lặp lấy số và cách tự đếm từ bản gốc, nhãn từ bản dịch',
 	array(
-		array( 'so' => '13', 'hau_to' => '+', 'nhan' => 'Jahre' ),
-		array( 'so' => '30', 'hau_to' => '', 'nhan' => 'Projekte' ),
+		array( 'so' => '13', 'hau_to' => '+', 'nhan' => 'Jahre', 'tu_dong' => 'nam' ),
+		array( 'so' => '30', 'hau_to' => '', 'nhan' => 'Projekte', 'tu_dong' => '' ),
 	),
 	vgarco_merge_translation( $entry, $vi, $de )
 );
 same(
 	'gộp bản dịch: bản dịch thiếu dòng → nhãn rỗng (để mặc định thay thế)',
-	array( array( 'so' => '13', 'hau_to' => '+', 'nhan' => 'Jahre' ), array( 'so' => '30', 'hau_to' => '', 'nhan' => null ) ),
+	array( array( 'so' => '13', 'hau_to' => '+', 'nhan' => 'Jahre', 'tu_dong' => 'nam' ), array( 'so' => '30', 'hau_to' => '', 'nhan' => null, 'tu_dong' => '' ) ),
 	vgarco_merge_translation( $entry, $vi, array( array( 'nhan' => 'Jahre' ) ) )
 );
 same(

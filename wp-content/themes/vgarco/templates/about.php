@@ -11,7 +11,7 @@ $id = (int) get_queried_object_id();
 $t  = static fn( string $name, string $default ): string => vgarco_field_text( $name, $default, $id );
 
 $cover        = vgarco_field_image( 'bia_anh', $id );
-$facts        = (array) vgarco_option( 'chi_so_gioi_thieu', array() );
+$facts        = vgarco_metrics( (array) vgarco_option( 'chi_so_gioi_thieu', array() ) );
 $milestones   = vgarco_field_rows(
 	'hanh_trinh_moc',
 	array( 'nam', 'dong_phu', 'tieu_de', 'mo_ta' ),
@@ -150,7 +150,8 @@ vgarco_breadcrumb(
 			</div>
 			<p><?php echo esc_html( $t( 'hanh_trinh_mo_ta', __( 'Từng bước phát triển, qua những công trình và những lần cộng tác.', 'vgarco' ) ) ); ?></p>
 		</div>
-		<ol class="timeline">
+		<?php $year_width = $milestones ? max( array_map( static fn( $m ) => mb_strlen( (string) $m['nam'] ), $milestones ) ) : 0; ?>
+		<ol class="timeline<?php echo $year_width > 7 ? ' has-long' : ''; ?>" data-count="<?php echo esc_attr( (string) min( 4, count( $milestones ) ) ); ?>">
 			<?php foreach ( $milestones as $milestone ) : ?>
 				<li>
 					<span class="timeline-year"><?php echo esc_html( $milestone['nam'] ); ?></span>

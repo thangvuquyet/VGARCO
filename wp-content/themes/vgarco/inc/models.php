@@ -237,7 +237,7 @@ function vgarco_catalogue( $term = null ): array {
 		);
 	}
 
-	$projects = array_map( 'vgarco_project', vgarco_project_ids( $args ) );
+	$projects = vgarco_sort_by_years( array_map( 'vgarco_project', vgarco_project_ids( $args ) ) );
 	$name     = $term ? html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ) : '';
 
 	return array(
@@ -366,21 +366,45 @@ function vgarco_services(): array {
 	$services = array();
 	foreach ( $ids as $id ) {
 		$anchor = trim( (string) get_field( 'neo', $id ) );
-		$ref_id = (int) get_field( 'du_an_tham_khao', $id );
-		$ref    = ( $ref_id > 0 && 'publish' === get_post_status( $ref_id ) ) ? vgarco_project( $ref_id ) : null;
-		if ( $ref && ( $ref['card_image'] ?: $ref['hero_image'] ) <= 0 ) {
-			$ref = null;
-		}
-
 		$services[] = array(
 			'id'          => $id,
 			'title'       => get_the_title( $id ),
 			'anchor'      => '' !== $anchor ? $anchor : (string) $id,
 			'description' => (string) apply_filters( 'the_content', (string) get_post_field( 'post_content', $id ) ),
-			'reference'   => $ref,
+			'media'       => vgarco_service_media( $id ),
 		);
 	}
 	return $services;
+}
+
+function vgarco_service_media( int $id ): ?array {
+	$published = static fn( int $pid ): bool => $pid > 0 && 'du_an' === get_post_type( $pid ) && 'publish' === get_post_status( $pid );
+	$ref_id    = (int) get_field( 'du_an_tham_khao', $id );
+	$project   = $published( $ref_id ) ? vgarco_project( $ref_id ) : null;
+	$image     = (int) get_field( 'anh_minh_hoa', $id );
+
+	if ( $image > 0 && wp_attachment_is_image( $image ) ) {
+		$parent = (int) wp_get_post_parent_id( $image );
+		if ( $published( $parent ) ) {
+			$project = vgarco_project( $parent );
+		}
+	} else {
+		$image = $project ? (int) ( $project['card_image'] ?: $project['hero_image'] ) : 0;
+	}
+	if ( $image <= 0 ) {
+		return null;
+	}
+
+	$meta = wp_get_attachment_metadata( $image );
+	$w    = (int) ( $meta['width'] ?? 0 );
+	$h    = (int) ( $meta['height'] ?? 0 );
+
+	return array(
+		'image' => $image,
+		'title' => $project ? $project['title'] : '',
+		'alt'   => $project ? $project['kind_label'] . ' — ' . $project['title'] : (string) get_post_meta( $image, '_wp_attachment_image_alt', true ),
+		'ratio' => $w > 0 && $h > 0 ? round( min( 2.4, max( 1.0, $w / $h ) ), 4 ) : 1.6,
+	);
 }
 
 function vgarco_job( int $id ): array {
@@ -576,5 +600,62 @@ function vgarco_news_article( int $id ): array {
 		'caption' => trim( (string) get_field( 'chu_thich_anh', $id ) ),
 		'prev'    => ( false !== $pos && $pos > 0 ) ? vgarco_news_item( $ids[ $pos - 1 ] ) : null,
 		'next'    => ( false !== $pos && $pos < count( $ids ) - 1 ) ? vgarco_news_item( $ids[ $pos + 1 ] ) : null,
+	);
+}
+
+function vgarco_metric_auto( string $kind ): ?int {
+	static $cache = array();
+	if ( array_key_exists( $kind, $cache ) ) {
+		return $cache[ $kind ];
+	}
+	switch ( $kind ) {
+		case 'nam':
+			$value = vgarco_years_since( '2013-08-19', time() );
+			break;
+		case 'du_an':
+			$value = count( vgarco_project_ids() );
+			break;
+		case 'quoc_gia':
+			$countries = array();
+			foreach ( vgarco_project_ids() as $id ) {
+				$code = (string) get_field( 'quoc_gia', $id );
+				if ( '' !== $code ) {
+					$countries[ $code ] = true;
+				}
+			}
+			$value = count( $countries );
+			break;
+		case 'linh_vuc':
+			$value = count(
+				get_posts(
+					array(
+						'post_type'        => 'linh_vuc',
+						'post_status'      => 'publish',
+						'posts_per_page'   => -1,
+						'fields'           => 'ids',
+						'no_found_rows'    => true,
+						'suppress_filters' => false,
+					)
+				)
+			);
+			break;
+		default:
+			$value = null;
+	}
+	$cache[ $kind ] = $value;
+	return $value;
+}
+
+function vgarco_metrics( array $facts ): array {
+	return array_map(
+		static function ( $fact ): array {
+			$fact  = (array) $fact;
+			$value = vgarco_metric_auto( (string) ( $fact['tu_dong'] ?? '' ) );
+			if ( null !== $value ) {
+				$fact['so'] = vgarco_metric_number( $value );
+			}
+			return $fact;
+		},
+		$facts
 	);
 }
