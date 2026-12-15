@@ -119,6 +119,8 @@ function vgarco_ui_group( array $refs ): string {
 		'models'             => 'Dự án',
 		'news-archive'       => 'Tin tức',
 		'single-tin_tuc'     => 'Tin tức',
+		'award'              => 'Tin tức',
+		'award-lightbox'     => 'Tin tức',
 		'careers'            => 'Tuyển dụng',
 		'single-vi_tri'      => 'Tuyển dụng',
 		'jobs'               => 'Tuyển dụng',
@@ -204,4 +206,58 @@ function vgarco_ui_field_target( string $key ): ?array {
 		}
 	}
 	return null;
+}
+
+function vgarco_ui_balanced( string $php, int $open ): string {
+	$depth = 0;
+	$len   = strlen( $php );
+	for ( $i = $open; $i < $len; $i++ ) {
+		$c = $php[ $i ];
+		if ( "'" === $c || '"' === $c ) {
+			for ( ++$i; $i < $len && $php[ $i ] !== $c; $i++ ) {
+				if ( '\\' === $php[ $i ] ) {
+					++$i;
+				}
+			}
+			continue;
+		}
+		if ( '(' === $c ) {
+			++$depth;
+		} elseif ( ')' === $c && 0 === --$depth ) {
+			return substr( $php, $open, $i - $open + 1 );
+		}
+	}
+	return '';
+}
+
+function vgarco_ui_strings_in( string $php, string $domain ): array {
+	preg_match_all( '/(?:__|esc_html__|esc_attr__)\(\s*(\'|")((?:\\\\.|(?!\1).)*)\1\s*,\s*\'' . preg_quote( $domain, '/' ) . '\'\s*\)/s', $php, $m, PREG_SET_ORDER );
+	return array_values( array_unique( array_map( static fn( $match ) => vgarco_ui_unquote_php( $match[1], $match[2] ), $m ) ) );
+}
+
+function vgarco_ui_row_defaults( string $php ): array {
+	$out = array();
+	preg_match_all( '/vgarco_field_rows\s*(\()\s*\'([a-z0-9_]+)\'/', $php, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+	foreach ( $m as $match ) {
+		foreach ( vgarco_ui_strings_in( vgarco_ui_balanced( $php, $match[1][1] ), 'vgarco' ) as $msgid ) {
+			$out[ $msgid ] ??= $match[2][0];
+		}
+	}
+	return $out;
+}
+
+function vgarco_ui_option_defaults( string $php ): array {
+	$start = strpos( $php, 'function vgarco_option_defaults' );
+	if ( false === $start ) {
+		return array();
+	}
+	$body = vgarco_ui_balanced( $php, (int) strpos( $php, 'array(', $start ) + 5 );
+	$out  = array();
+	preg_match_all( '/^\t\t\'([a-z0-9_]+)\'\s*=>\s*array(\()/m', $body, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+	foreach ( $m as $match ) {
+		foreach ( vgarco_ui_strings_in( vgarco_ui_balanced( $body, $match[2][1] ), 'vgarco-core' ) as $msgid ) {
+			$out[ $msgid ] ??= $match[1][0];
+		}
+	}
+	return $out;
 }

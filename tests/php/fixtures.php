@@ -184,7 +184,7 @@ fx_post( 507, 'page', 'Ứng tuyển', array(), array( 'url' => '/ung-tuyen/' ) 
 
 foreach ( $fx_empty ? array() : array(
 	array( 301, 'Từ ý tưởng đến một công trình có thể vận hành', 'Một quy trình rõ ràng giúp kiến trúc, kỹ thuật và triển khai cùng đi theo một mục tiêu.', 'tower.jpg', 'Góc nhìn chuyên môn', 'tin-tuc-cong-ty' ),
-	array( 302, 'Dấu ấn hợp tác trong các dự án quốc tế', 'Thông tin về hoạt động hợp tác và các dự án của VGARCO.', 'museum-render.jpg', 'Thông tin báo chí', 'thong-tin-bao-chi' ),
+	array( 302, 'Dấu ấn hợp tác trong các dự án quốc tế', 'Thông tin về hoạt động hợp tác và các dự án của VGARCO.', 'museum-render.jpg', 'Khen thưởng, vinh danh', 'khen-thuong-vinh-danh' ),
 	array( 303, 'Chia sẻ chuyên môn cùng đội ngũ VGARCO', 'Các hoạt động chia sẻ chuyên môn và kết nối cùng đội ngũ VGARCO.', 'german-villa.jpg', 'Sự kiện', 'su-kien' ),
 ) as $n ) {
 	fx_post(
@@ -202,8 +202,27 @@ foreach ( $fx_empty ? array() : array(
 	);
 	$GLOBALS['fx']['terms'][ $n[0] ] = array( 'chuyen_muc' => array( $n[5] ) );
 }
+if ( getenv( 'VG_FX_AWARD_ITEM' ) && ! $fx_empty ) {
+	fx_post(
+		304,
+		'tin_tuc',
+		'Giấy khen của Tổng cục Chính trị',
+		array(
+			'khen_du_an'   => 106,
+			'khen_ghi_chu' => 'Trao theo Quyết định số 137/TCCT ngày 10/01/2025.',
+			'khen_anh'     => array(
+				array( 'anh' => fx_image( 'tower.jpg' ), 'chu_thich' => 'Bản gốc tiếng Lào' ),
+				array( 'anh' => fx_image( 'german-villa.jpg' ), 'chu_thich' => '' ),
+				array( 'anh' => 0, 'chu_thich' => 'Dòng thiếu ảnh' ),
+				array( 'anh' => fx_image( 'museum-render.jpg' ), 'chu_thich' => 'Xác nhận <bản dịch>' ),
+			),
+		),
+		array( 'date' => '2025-01-13', 'url' => '/tin-tuc/304/' )
+	);
+	$GLOBALS['fx']['terms'][304] = array( 'chuyen_muc' => array( 'khen-thuong-vinh-danh' ) );
+}
 if ( getenv( 'VG_FX_NEWS_MANY' ) && ! $fx_empty ) {
-	$cats = array( 'tin-tuc-cong-ty', 'thong-tin-bao-chi', 'su-kien' );
+	$cats = array( 'tin-tuc-cong-ty', 'khen-thuong-vinh-danh', 'su-kien' );
 	for ( $i = 0; $i < 20; $i++ ) {
 		$id = 310 + $i;
 		fx_post( $id, 'tin_tuc', 'Bài số ' . ( $i + 1 ), array( 'nhan_chu_de' => '' ), array( 'excerpt' => 'Tóm tắt bài ' . ( $i + 1 ), 'date' => date( 'Y-m-d', strtotime( '2026-08-30 -' . $i . ' days' ) ), 'url' => '/tin-tuc/' . $id . '/' ) );
@@ -299,10 +318,18 @@ fx_post( 504, 'page', 'Lĩnh vực hoạt động', array(), array( 'url' => '/l
 fx_post( 505, 'page', 'Liên hệ', array(), array( 'url' => '/lien-he/' ) );
 
 $GLOBALS['fx']['options'] = $fx_empty ? array() : array(
+	'doi_tac_dau_trang' => array_filter(
+		array(
+			'hien'     => getenv( 'VG_FX_HP_HIDE' ) ? 'an' : '',
+			'lien_ket' => (string) getenv( 'VG_FX_HP_URL' ),
+			'ten'      => (string) getenv( 'VG_FX_HP_NAME' ),
+			'dong_chu' => (string) getenv( 'VG_FX_HP_LABEL' ),
+		)
+	),
 	'dai_doi_tac'       => array(
 		array( 'ten' => 'AVITYCO', 'viet_tat' => 'AV', 'mo_ta' => 'Kiến trúc & Xây dựng', 'logo' => getenv( 'VG_FX_PARTNER_LOGO' ) ? fx_image( 'project-images/ambassador-05.jpg' ) : 0 ),
 		array( 'ten' => 'Kiến trúc Việt', 'viet_tat' => 'KV', 'mo_ta' => 'Tư vấn kiến trúc' ),
-		array( 'ten' => 'FBN Studio', 'viet_tat' => 'FBN', 'mo_ta' => 'Ferri Nguyen GbR' ),
+		array( 'ten' => 'FBN Studio', 'viet_tat' => 'FBN', 'mo_ta' => 'Ferri Nguyen GbR', 'logo' => getenv( 'VG_FX_HP_LOGO' ) ? fx_image( 'project-images/ambassador-05.jpg' ) : 0 ),
 		array( 'ten' => 'Quản lý bay miền Bắc', 'viet_tat' => 'QLB', 'mo_ta' => 'Hạ tầng hàng không' ),
 		array( 'ten' => 'Học viện Kỹ thuật & Công nghệ An ninh', 'viet_tat' => 'HA', 'mo_ta' => 'Đào tạo chuyên ngành' ),
 	),
@@ -324,7 +351,7 @@ $GLOBALS['fx']['term_names'] = $types + array(
 	'xay-dung-dan-dung' => 'Xây dựng dân dụng',
 	'giam-sat-thi-cong' => 'Giám sát thi công',
 	'tin-tuc-cong-ty'   => 'Tin tức công ty',
-	'thong-tin-bao-chi' => 'Thông tin báo chí',
+	'khen-thuong-vinh-danh' => 'Khen thưởng, vinh danh',
 	'su-kien'           => 'Sự kiện',
 );
 

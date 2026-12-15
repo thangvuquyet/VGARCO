@@ -191,6 +191,24 @@ check( 'tin tức: mới nhất trước', str_contains( q( $x, '(//*[' . cls( '
 check( 'CTA: nền đỏ khai báo on-dark để vòng tiêu điểm đổi sang trắng', 1 === q( $x, '//section[' . cls( 'page-cta' ) . ' and ' . cls( 'on-dark' ) . ']' )->length );
 check( 'CTA: hai liên kết tới trang Liên hệ', 2 === q( $x, '//section[' . cls( 'page-cta' ) . ']//a[@href="/lien-he/"]' )->length );
 
+$hp = static fn( DOMXPath $d ): DOMNodeList => q( $d, '//header[@id="top"]/a[' . cls( 'header-partner' ) . ']' );
+$hp_a = $hp( $x )->item( 0 );
+same( 'đối tác đầu trang: mặc định FBN Studio, đứng ngay sau logo VGARCO, mở thẻ mới', array( 1, 'https://fbnstudio.de/', '_blank', 'noopener', 'brand' ), array( $hp( $x )->length, $hp_a ? $hp_a->getAttribute( 'href' ) : '', $hp_a ? $hp_a->getAttribute( 'target' ) : '', $hp_a ? $hp_a->getAttribute( 'rel' ) : '', $hp_a ? trim( $x->query( 'preceding-sibling::a[1]', $hp_a )->item( 0 )?->getAttribute( 'class' ) ?? '' ) : '' ) );
+same( 'đối tác đầu trang: dòng chữ nhỏ, chưa có logo thì hiện tên, mũi tên ẩn khỏi trình đọc màn hình, báo mở thẻ mới', array( 'Đối tác tại CHLB Đức', 'FBN Studio', 1, '(mở ở thẻ mới)' ), array( trim( q( $x, '//*[' . cls( 'header-partner-label' ) . ']' )->item( 0 )?->textContent ?? '' ), trim( q( $x, '//*[' . cls( 'header-partner-name' ) . ']' )->item( 0 )?->textContent ?? '' ), q( $x, '//a[' . cls( 'header-partner' ) . ']//svg[' . cls( 'header-partner-arrow' ) . ' and @aria-hidden="true"]' )->length, trim( q( $x, '//a[' . cls( 'header-partner' ) . ']/span[' . cls( 'sr-only' ) . ']' )->item( 0 )?->textContent ?? '' ) ) );
+$hp_logo = render( 'front-page', false, 'vi', array( 'VG_FX_HP_LOGO' => '1' ) );
+$hp_img  = q( $hp_logo, '//a[' . cls( 'header-partner' ) . ']//img[' . cls( 'header-partner-logo' ) . ']' );
+same( 'đối tác đầu trang: chưa chọn logo riêng thì lấy logo của đối tác cùng tên, ảnh tải ngay (không lazy), sizes 96px, không còn chữ tên', array( 1, 'FBN Studio', 'eager', '96px', 0 ), array( $hp_img->length, $hp_img->item( 0 )?->getAttribute( 'alt' ), $hp_img->item( 0 )?->getAttribute( 'loading' ), $hp_img->item( 0 )?->getAttribute( 'sizes' ), q( $hp_logo, '//*[' . cls( 'header-partner-name' ) . ']' )->length ) );
+$hp_de = render( 'front-page', false, 'de', array( 'VG_FX_HP_LOGO' => '1' ) );
+same( 'đối tác đầu trang tiếng Đức: dòng chữ dịch, vẫn lấy logo của đối tác cùng tên ở bản gốc', array( 1, 'FBN Studio' ), array( q( $hp_de, '//a[' . cls( 'header-partner' ) . ']//img[' . cls( 'header-partner-logo' ) . ']' )->length, q( $hp_de, '//img[' . cls( 'header-partner-logo' ) . ']' )->item( 0 )?->getAttribute( 'alt' ) ) );
+same( 'đối tác đầu trang: chọn Ẩn thì không hiện', 0, $hp( render( 'front-page', false, 'vi', array( 'VG_FX_HP_HIDE' => '1' ) ) )->length );
+same( 'đối tác đầu trang: địa chỉ không phải http/https (javascript:) thì không hiện', 0, $hp( render( 'front-page', false, 'vi', array( 'VG_FX_HP_URL' => 'javascript:alert(1)' ) ) )->length );
+$hp_own = render( 'front-page', false, 'vi', array( 'VG_FX_HP_URL' => 'https://example.org/a', 'VG_FX_HP_NAME' => 'Đơn vị khác', 'VG_FX_HP_LABEL' => 'Đối tác <b>mới</b>' ) );
+same( 'đối tác đầu trang: dùng địa chỉ, tên, dòng chữ đã nhập (chữ được thoát HTML), tên khác thì không lấy logo FBN', array( 'https://example.org/a', 'Đơn vị khác', 'Đối tác <b>mới</b>', 0 ), array( $hp( $hp_own )->item( 0 )?->getAttribute( 'href' ), trim( q( $hp_own, '//*[' . cls( 'header-partner-name' ) . ']' )->item( 0 )?->textContent ?? '' ), trim( q( $hp_own, '//*[' . cls( 'header-partner-label' ) . ']' )->item( 0 )?->textContent ?? '' ), q( $hp_own, '//*[' . cls( 'header-partner-label' ) . ']/b' )->length ) );
+check( 'đối tác đầu trang: điện thoại chỉ hiện logo (ẩn dòng chữ dưới 701 px, ẩn hẳn dưới 360 px), có vạch ngăn từ 701 px', 1 === preg_match( '/\.header-partner \{\s*display: none;.*@media \(min-width: 360px\) \{\s*display: flex;.*@include up\(\$bp-md\) \{[^}]*border-left: 1px solid var\(--c-line\);/s', (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/src/scss/components/_header.scss' ) ) && 1 === preg_match( '/\.header-partner-label \{\s*display: none;.*?@include up\(\$bp-md\) \{\s*display: block;/s', (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/src/scss/components/_header.scss' ) ) );
+
+$hp_css = (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/src/scss/components/_header.scss' );
+check( 'đối tác đầu trang: cao bằng khối chữ VGARCO ở mọi khổ, logo nằm đáy ngang dòng TƯ VẤN XÂY DỰNG, dòng chữ nhỏ sát ngay trên logo', str_contains( $hp_css, 'justify-content: flex-end;' ) && 1 === preg_match( '/\.header-partner-label \{\s*display: none;\s*margin-bottom: 0\.125rem;/', $hp_css ) && 5 === preg_match_all( '/height: calc\(\d[\d.]*rem \+ 0\.\d+rem \+ 0\.\d+rem \* 1\.3\);/', $hp_css ) );
+
 $de = render( 'front-page', false, 'de' );
 common_checks( $de, 'trang chủ tiếng Đức' );
 same( 'trang chủ tiếng Đức: hộp thoại tìm kiếm gửi lang=de', 'de', q( $de, '//dialog[@id="search-dialog"]' )->item( 0 )->getAttribute( 'data-lang' ) );
@@ -489,7 +507,7 @@ $n1 = render( 'archive-tin_tuc' );
 common_checks( $n1, 'tin tức' );
 check( 'tin tức: trang thuộc module "news" (data-vg-page)', 1 === q( $n1, '//body[@data-vg-page="news"]' )->length );
 same( 'tin tức: h1 là nhãn "Tin tức & hoạt động"', 'Tin tức & hoạt động', trim( q( $n1, '//h1' )->item( 0 )->textContent ) );
-same( 'tin tức: bộ lọc là liên kết thật — Tất cả + 3 chuyên mục', array( 'Tất cả', 'Tin tức công ty', 'Thông tin báo chí', 'Sự kiện' ), $titles( $n1, '//nav[' . cls( 'news-filters' ) . ']//a' ) );
+same( 'tin tức: bộ lọc là liên kết thật — Tất cả + 3 chuyên mục', array( 'Tất cả', 'Tin tức công ty', 'Khen thưởng, vinh danh', 'Sự kiện' ), $titles( $n1, '//nav[' . cls( 'news-filters' ) . ']//a' ) );
 same( 'tin tức: đang xem "Tất cả" (aria-current)', array( 'Tất cả' ), $titles( $n1, '//nav[' . cls( 'news-filters' ) . ']//a[@aria-current="page"]' ) );
 same( 'tin tức: mới nhất trước', array( 'Chia sẻ chuyên môn cùng đội ngũ VGARCO', 'Dấu ấn hợp tác trong các dự án quốc tế', 'Từ ý tưởng đến một công trình có thể vận hành' ), $titles( $n1, '//div[' . cls( 'news-list' ) . ']//h2' ) );
 same( 'tin tức: dòng có ngày <time datetime> và nhãn chủ đề', array( '2026-09-03', 'Sự kiện' ), array( q( $n1, '(//div[' . cls( 'news-list' ) . ']//time)[1]' )->item( 0 )->getAttribute( 'datetime' ), trim( q( $n1, '(//div[' . cls( 'news-row-meta' ) . ']/small)[1]' )->item( 0 )->textContent ) ) );
@@ -513,16 +531,36 @@ same( 'chuyên mục: chỉ bài của mục "Sự kiện"', array( 'Chia sẻ c
 same( 'chuyên mục: nút của mục đang xem được đánh dấu', array( 'Sự kiện' ), $titles( $k, '//nav[' . cls( 'news-filters' ) . ']//a[@aria-current="page"]' ) );
 same( 'chuyên mục: đường dẫn 3 cấp', array( 'Trang chủ', 'Tin tức', 'Sự kiện' ), $titles( $k, '//nav[' . cls( 'breadcrumb' ) . ']//li' ) );
 check( 'chuyên mục: bộ lọc trỏ tới địa chỉ các mục', 1 === q( $k, '//nav[' . cls( 'news-filters' ) . ']//a[@href="/tin-tuc/chuyen-muc/su-kien/"]' )->length );
-$ke = render( 'taxonomy-chuyen_muc', true, 'vi', array( 'VG_FX_TERM' => 'thong-tin-bao-chi' ) );
+$ke = render( 'taxonomy-chuyen_muc', true, 'vi', array( 'VG_FX_TERM' => 'khen-thuong-vinh-danh' ) );
 common_checks( $ke, 'chuyên mục rỗng' );
-same( 'chuyên mục rỗng: thông báo, giữ bộ lọc và mục đang chọn (UC-06 4a)', array( 1, 0, array( 'Thông tin báo chí' ) ), array( q( $ke, '//*[' . cls( 'news-empty' ) . ']' )->length, q( $ke, '//div[' . cls( 'news-list' ) . ']' )->length, $titles( $ke, '//nav[' . cls( 'news-filters' ) . ']//a[@aria-current="page"]' ) ) );
+same( 'chuyên mục rỗng: thông báo, giữ bộ lọc và mục đang chọn (UC-06 4a)', array( 1, 0, array( 'Khen thưởng, vinh danh' ) ), array( q( $ke, '//*[' . cls( 'news-empty' ) . ']' )->length, q( $ke, '//div[' . cls( 'news-list' ) . ']' )->length, $titles( $ke, '//nav[' . cls( 'news-filters' ) . ']//a[@aria-current="page"]' ) ) );
+
+$kw = render( 'taxonomy-chuyen_muc', false, 'vi', array( 'VG_FX_TERM' => 'khen-thuong-vinh-danh', 'VG_FX_AWARD_ITEM' => '1' ) );
+common_checks( $kw, 'chuyên mục khen thưởng' );
+same( 'khen thưởng: mục có ảnh bằng khen hiện dạng danh sách ảnh, bài thường trong cùng mục vẫn là dòng tin, không có câu giới thiệu khi chuyên mục chưa có mô tả', array( 1, 1, 0, 0 ), array( q( $kw, '//div[' . cls( 'award-list' ) . ']/article[' . cls( 'award' ) . ']' )->length, q( $kw, '//div[' . cls( 'award-list' ) . ']/article[' . cls( 'news-row' ) . ']' )->length, q( $kw, '//*[' . cls( 'news-empty' ) . ']' )->length, q( $kw, '//p[' . cls( 'award-intro' ) . ']' )->length ) );
+same( 'khen thưởng: tên, tháng.năm, ghi chú', array( 'Giấy khen của Tổng cục Chính trị', '2025-01-13', '01.2025', 'Trao theo Quyết định số 137/TCCT ngày 10/01/2025.' ), array( trim( q( $kw, '//article[' . cls( 'award' ) . ']//h2' )->item( 0 )->textContent ), q( $kw, '//p[' . cls( 'award-date' ) . ']/time' )->item( 0 )->getAttribute( 'datetime' ), trim( q( $kw, '//p[' . cls( 'award-date' ) . ']' )->item( 0 )->textContent ), trim( q( $kw, '//p[' . cls( 'award-note' ) . ']' )->item( 0 )->textContent ) ) );
+$card = q( $kw, '//a[' . cls( 'award-project' ) . ']' )->item( 0 );
+check( 'khen thưởng: thẻ "Dự án được khen tặng" dẫn tới đúng dự án, có tên và năm', null !== $card && '/du-an/106/' === $card->getAttribute( 'href' ) && str_contains( $card->textContent, 'Dự án được khen tặng' ) && str_contains( $card->textContent, 'Bảo tàng Lịch sử Quân đội nhân dân Lào' ) );
+same( 'khen thưởng: 3 ảnh (bỏ dòng thiếu ảnh), chú thích trống thì ghi "Ảnh 2", chữ được thoát', array( 'Bản gốc tiếng Lào', 'Ảnh 2', 'Xác nhận <bản dịch>' ), array_map( static fn( $a ) => $a->getAttribute( 'data-label' ), iterator_to_array( q( $kw, '//ul[' . cls( 'award-grid' ) . ']//a[@data-award-open]' ) ) ) );
+check( 'khen thưởng: ảnh là liên kết tới ảnh lớn (xem được khi tắt JS), alt có tên bằng khen', 3 === q( $kw, '//ul[' . cls( 'award-grid' ) . ']//a[starts-with(@href, "/img/")]//img[contains(@alt, "Giấy khen của Tổng cục Chính trị")]' )->length );
+same( 'khen thưởng: một ô xem ảnh lớn cho cả trang, có nút đóng và chuyển ảnh', array( 1, 1, 1 ), array( q( $kw, '//dialog[@data-award-lightbox]' )->length, q( $kw, '//dialog[@data-award-lightbox]//button[@data-lightbox-next]' )->length, q( $kw, '//dialog[@data-award-lightbox]//button[' . cls( 'lightbox-close' ) . ']' )->length ) );
+$kd = render( 'taxonomy-chuyen_muc', false, 'vi', array( 'VG_FX_TERM' => 'khen-thuong-vinh-danh', 'VG_FX_AWARD_ITEM' => '1', 'VG_FX_STORY_DRAFT' => '1' ) );
+same( 'khen thưởng: dự án chưa đăng thì ẩn thẻ dự án', array( 0, 1 ), array( q( $kd, '//a[' . cls( 'award-project' ) . ']' )->length, q( $kd, '//div[' . cls( 'award-head' ) . ' and ' . cls( 'no-project' ) . ']' )->length ) );
+$kk = render( 'taxonomy-chuyen_muc', false, 'vi', array( 'VG_FX_TERM' => 'su-kien', 'VG_FX_AWARD_ITEM' => '1' ) );
+same( 'khen thưởng: mục khác không bị đổi giao diện', array( 0, 1 ), array( q( $kk, '//*[@data-award]' )->length, q( $kk, '//div[' . cls( 'news-list' ) . ']' )->length ) );
+$ka = render( 'archive-tin_tuc', false, 'vi', array( 'VG_FX_AWARD_ITEM' => '1' ) );
+$krow = q( $ka, '//article[' . cls( 'news-row' ) . '][.//h2[normalize-space()="Giấy khen của Tổng cục Chính trị"]]' )->item( 0 );
+check( 'khen thưởng: ở "Tất cả" là một dòng tin, ảnh nhỏ lấy ảnh bằng khen đầu, tóm tắt lấy ghi chú', null !== $krow && 1 === $ka->query( './/figure//img', $krow )->length && str_contains( $krow->textContent, 'Trao theo Quyết định số 137/TCCT' ) && 0 === q( $ka, '//*[@data-award]' )->length );
+$ks = render( 'single-tin_tuc', false, 'vi', array( 'VG_FX_ID' => '304', 'VG_FX_AWARD_ITEM' => '1' ) );
+common_checks( $ks, 'chi tiết khen thưởng' );
+same( 'khen thưởng: trang riêng không có ảnh đầu bài, có ghi chú, thẻ dự án, 3 ảnh và ô xem ảnh lớn', array( 0, 1, 1, 3, 1, 0 ), array( q( $ks, '//figure[' . cls( 'news-article-cover' ) . ']' )->length, q( $ks, '//p[' . cls( 'article-lead' ) . ' and contains(., "137/TCCT")]' )->length, q( $ks, '//div[' . cls( 'award' ) . ' and ' . cls( 'is-single' ) . ']//a[' . cls( 'award-project' ) . ']' )->length, q( $ks, '//a[@data-award-open]' )->length, q( $ks, '//dialog[@data-award-lightbox]' )->length, q( $ks, '//div[' . cls( 'award' ) . ']//h2' )->length ) );
 
 $a1 = render( 'single-tin_tuc', false, 'vi', array( 'VG_FX_ID' => '302' ) );
 common_checks( $a1, 'chi tiết tin' );
 check( 'chi tiết tin: trang thuộc module "article" (data-vg-page)', 1 === q( $a1, '//body[@data-vg-page="article"]' )->length );
-same( 'chi tiết tin: h1 là tiêu đề, nhãn là chuyên mục', array( 'Dấu ấn hợp tác trong các dự án quốc tế', 'Thông tin báo chí' ), array( trim( q( $a1, '//h1' )->item( 0 )->textContent ), trim( q( $a1, '//header[' . cls( 'news-article-head' ) . ']/div/p[' . cls( 'eyebrow' ) . ']' )->item( 0 )->textContent ) ) );
+same( 'chi tiết tin: h1 là tiêu đề, nhãn là chuyên mục', array( 'Dấu ấn hợp tác trong các dự án quốc tế', 'Khen thưởng, vinh danh' ), array( trim( q( $a1, '//h1' )->item( 0 )->textContent ), trim( q( $a1, '//header[' . cls( 'news-article-head' ) . ']/div/p[' . cls( 'eyebrow' ) . ']' )->item( 0 )->textContent ) ) );
 same( 'chi tiết tin: đường dẫn Trang chủ / Tin tức / tiêu đề', array( 'Trang chủ', 'Tin tức', 'Dấu ấn hợp tác trong các dự án quốc tế' ), $titles( $a1, '//nav[' . cls( 'breadcrumb' ) . ']//li' ) );
-same( 'chi tiết tin: ngày và nhãn chủ đề', array( '2026-09-02', 'Thông tin báo chí' ), array( q( $a1, '//p[' . cls( 'news-article-meta' ) . ']/time' )->item( 0 )->getAttribute( 'datetime' ), trim( q( $a1, '//p[' . cls( 'news-article-meta' ) . ']/span' )->item( 0 )->textContent ) ) );
+same( 'chi tiết tin: ngày và nhãn chủ đề', array( '2026-09-02', 'Khen thưởng, vinh danh' ), array( q( $a1, '//p[' . cls( 'news-article-meta' ) . ']/time' )->item( 0 )->getAttribute( 'datetime' ), trim( q( $a1, '//p[' . cls( 'news-article-meta' ) . ']/span' )->item( 0 )->textContent ) ) );
 $cov = q( $a1, '//figure[' . cls( 'news-article-cover' ) . ']/img' )->item( 0 );
 check( 'chi tiết tin: ảnh đầu bài là ảnh LCP — eager + fetchpriority=high, alt là chú thích', null !== $cov && 'eager' === $cov->getAttribute( 'loading' ) && 'high' === $cov->getAttribute( 'fetchpriority' ) && 'Chú thích ảnh 302' === $cov->getAttribute( 'alt' ) );
 same( 'chi tiết tin: chú thích ảnh hiển thị dưới ảnh', 'Chú thích ảnh 302', trim( q( $a1, '//figure[' . cls( 'news-article-cover' ) . ']/figcaption' )->item( 0 )->textContent ) );

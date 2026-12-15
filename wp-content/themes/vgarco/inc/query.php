@@ -23,6 +23,7 @@ add_action(
 		}
 
 		if ( $query->is_post_type_archive( 'tin_tuc' ) || $query->is_tax( 'chuyen_muc' ) ) {
+			$query->set( 'post_type', 'tin_tuc' );
 			$query->set( 'posts_per_page', 9 );
 		}
 	}

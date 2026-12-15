@@ -462,6 +462,14 @@
     letter-spacing: 0.03em;
     color: #aeb9ae;
     text-transform: uppercase;
+
+    &.is-empty {
+      display: none;
+
+      @include up($bp-desk) {
+        display: block;
+      }
+    }
   }
 
   h3 {

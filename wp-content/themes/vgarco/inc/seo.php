@@ -140,8 +140,9 @@ function vgarco_seo_context(): array {
 		$description = trim( (string) get_field( 'mo_ta_seo', $id ) ) ?: (string) get_post_field( 'post_content', $id );
 		$image_id    = (int) ( get_field( 'anh_dau_trang', $id ) ?: get_field( 'anh_the', $id ) );
 	} elseif ( is_singular( 'tin_tuc' ) ) {
-		$description = vgarco_excerpt( $id, 40 );
-		$image_id    = (int) get_post_thumbnail_id( $id );
+		$news        = vgarco_news_item( $id );
+		$description = vgarco_excerpt( $id, 40 ) ?: $news['excerpt'];
+		$image_id    = $news['image_id'];
 		$type        = 'article';
 		$published   = (string) get_the_date( 'c', $id );
 	} elseif ( is_singular( 'vi_tri' ) ) {

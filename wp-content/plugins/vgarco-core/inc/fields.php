@@ -52,6 +52,7 @@ function vgarco_field_groups(): array {
 			vgarco_fields_du_an(),
 			vgarco_fields_linh_vuc(),
 			vgarco_fields_tin_tuc(),
+			vgarco_fields_tin_tuc_khen(),
 			vgarco_fields_vi_tri(),
 		),
 		vgarco_fields_cau_hinh(),

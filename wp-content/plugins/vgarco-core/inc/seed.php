@@ -14,9 +14,9 @@ function vgarco_seed_term_map(): array {
 			'nha-o-dan-dung'        => 'Nhà ở & công trình dân dụng',
 		),
 		'chuyen_muc'      => array(
-			'tin-tuc-cong-ty'   => 'Tin tức công ty',
-			'thong-tin-bao-chi' => 'Thông tin báo chí',
-			'su-kien'           => 'Sự kiện',
+			'tin-tuc-cong-ty'       => 'Tin tức công ty',
+			'khen-thuong-vinh-danh' => 'Khen thưởng, vinh danh',
+			'su-kien'               => 'Sự kiện',
 		),
 	);
 }

@@ -99,7 +99,7 @@ foreach ( get_terms( array( 'taxonomy' => 'loai_cong_trinh', 'hide_empty' => fal
 }
 foreach ( get_terms( array( 'taxonomy' => 'chuyen_muc', 'hide_empty' => false ) ) as $term ) {
 	$r = http( 'GET', wp_parse_url( get_term_link( $term ), PHP_URL_PATH ) );
-	check( "chuyên mục tin {$term->slug}: trang 200", 200 === $r['status'] );
+	check( "chuyên mục tin {$term->slug}: trang 200, hiện đúng {$term->count} bài của mục", 200 === $r['status'] && min( 9, $term->count ) === $dom( $r['body'] )->query( '//article[contains(@class,"news-row") or contains(concat(" ",@class," ")," award ")]' )->length );
 }
 
 $news = http( 'GET', '/tin-tuc/' );

@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Last-Translator: BẢN NHÁP từ bản thiết kế HTML — cần đối tác Đức hiệu đính\n"
 
-#: wp-content/themes/vgarco/footer.php
+#: wp-content/themes/vgarco/footer.php wp-content/themes/vgarco/header.php
 msgid "(mở ở thẻ mới)"
 msgstr "(öffnet in neuem Tab)"
 
@@ -31,20 +31,25 @@ msgstr[1] "%s Projekte"
 msgid "© %s VGARCO"
 msgstr "© %s VGARCO"
 
-#: wp-content/themes/vgarco/front-page.php wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/front-page.php wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 #, php-format
 msgid "Ảnh %1$d / %2$d: %3$s"
 msgstr "Bild %1$d / %2$d: %3$s"
+
+#: wp-content/themes/vgarco/template-parts/award.php
+#, php-format
+msgid "Ảnh %d"
+msgstr "Bild %d"
 
 #: wp-content/themes/vgarco/inc/models.php
 msgid "Ảnh công trình"
 msgstr "Foto des Bauwerks"
 
-#: wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Ảnh tiếp theo"
 msgstr "Nächstes Bild"
 
-#: wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Ảnh trước"
 msgstr "Vorheriges Bild"
 
@@ -316,6 +321,10 @@ msgstr "Die Handschrift von VGARCO"
 msgid "Dự án"
 msgstr "Projekte"
 
+#: wp-content/themes/vgarco/template-parts/award.php
+msgid "Dự án được khen tặng"
+msgstr "Ausgezeichnetes Projekt"
+
 #: wp-content/themes/vgarco/front-page.php
 msgid "Dự án nổi bật"
 msgstr "Ausgewählte Projekte"
@@ -430,7 +439,7 @@ msgstr "Hauptnavigation"
 msgid "Định hướng hoạt động tư vấn thiết kế, phối hợp chuyên môn và triển khai dự án của VGARCO."
 msgstr "Verantwortung für die fachliche Ausrichtung von Planung, Zusammenarbeit und Projektumsetzung bei VGARCO."
 
-#: wp-content/themes/vgarco/header.php wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/header.php wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Đóng"
 msgstr "Schließen"
 
@@ -1391,7 +1400,7 @@ msgstr "Hochbau"
 msgid "Xem ảnh %d"
 msgstr "Bild %d ansehen"
 
-#: wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Xem ảnh lớn"
 msgstr "Bild vergrößern"
 

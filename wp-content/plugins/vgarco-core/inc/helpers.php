@@ -30,6 +30,13 @@ function vgarco_option_defaults(): array {
 			'zalo'     => '',
 			'facebook' => '',
 		),
+		'doi_tac_dau_trang' => array(
+			'hien'     => 'hien',
+			'ten'      => 'FBN Studio',
+			'lien_ket' => 'https://fbnstudio.de/',
+			'dong_chu' => __( 'Đối tác tại CHLB Đức', 'vgarco-core' ),
+			'logo'     => 0,
+		),
 		'chi_so_gioi_thieu' => array(
 			array(
 				'so'     => '13',

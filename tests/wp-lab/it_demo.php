@@ -33,7 +33,7 @@ foreach ( array( 'dai-kiem-soat-khong-luu-dong-hoi', 'hoc-vien-ky-thuat-va-cong-
 	same( "dự án chưa có ảnh riêng ({$ma}) để trống, không dùng ảnh của dự án khác", 0, (int) get_field( 'anh_the', $by_ma( $ma ) ) );
 }
 
-foreach ( array( 'tin-tuc-cong-ty' => 'Tin tức công ty', 'thong-tin-bao-chi' => 'Thông tin báo chí', 'su-kien' => 'Sự kiện' ) as $slug => $name ) {
+foreach ( array( 'tin-tuc-cong-ty' => 'Tin tức công ty', 'khen-thuong-vinh-danh' => 'Khen thưởng, vinh danh', 'su-kien' => 'Sự kiện' ) as $slug => $name ) {
 	if ( ! term_exists( $slug, 'chuyen_muc' ) ) {
 		wp_insert_term( $name, 'chuyen_muc', array( 'slug' => $slug ) );
 	}
@@ -44,7 +44,7 @@ same( 'dữ liệu tin và vị trí: dựng được', 0, $seed_status );
 $thumb_of = static fn( string $ma ): int => (int) get_field( 'anh_the', $by_ma( $ma ) );
 $news     = array(
 	'Từ ý tưởng đến một công trình có thể vận hành'  => array( 'truong-thcs-chat-luong-cao-bac-tu-liem', 'Một quy trình rõ ràng giúp kiến trúc, kỹ thuật và triển khai cùng đi theo một mục tiêu.', 'Góc nhìn chuyên môn' ),
-	'Dấu ấn hợp tác trong các dự án quốc tế'         => array( 'bao-tang-lich-su-quan-doi-nhan-dan-lao', 'Thông tin về hoạt động hợp tác và các dự án của VGARCO.', 'Thông tin báo chí' ),
+	'Dấu ấn hợp tác trong các dự án quốc tế'         => array( 'bao-tang-lich-su-quan-doi-nhan-dan-lao', 'Thông tin về hoạt động hợp tác và các dự án của VGARCO.', 'Khen thưởng, vinh danh' ),
 	'Chia sẻ chuyên môn cùng đội ngũ VGARCO'         => array( 'nha-dai-su', 'Các hoạt động chia sẻ chuyên môn và kết nối cùng đội ngũ VGARCO.', 'Sự kiện' ),
 );
 foreach ( get_posts( array( 'post_type' => 'tin_tuc', 'post_status' => 'publish', 'posts_per_page' => -1 ) ) as $post ) {

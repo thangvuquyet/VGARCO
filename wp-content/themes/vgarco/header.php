@@ -19,6 +19,24 @@ defined( 'ABSPATH' ) || exit;
 		<?php get_template_part( 'template-parts/layout/logo' ); ?>
 		<span>VGARCO<small><?php esc_html_e( 'TƯ VẤN XÂY DỰNG', 'vgarco' ); ?></small></span>
 	</a>
+	<?php $header_partner = vgarco_header_partner(); ?>
+	<?php if ( $header_partner ) : ?>
+		<?php $header_partner_logo = vgarco_image( $header_partner['logo'], array( 'size' => 'medium', 'sizes' => '96px', 'alt' => $header_partner['name'], 'class' => 'header-partner-logo', 'attr' => array( 'loading' => 'eager' ) ) ); ?>
+		<a class="header-partner" href="<?php echo esc_url( $header_partner['url'] ); ?>" target="_blank" rel="noopener">
+			<?php if ( '' !== $header_partner['label'] ) : ?>
+				<small class="header-partner-label"><?php echo esc_html( $header_partner['label'] ); ?></small>
+			<?php endif; ?>
+			<span class="header-partner-row">
+				<?php if ( '' !== $header_partner_logo ) : ?>
+					<?php echo $header_partner_logo; ?>
+				<?php else : ?>
+					<strong class="header-partner-name"><?php echo esc_html( $header_partner['name'] ); ?></strong>
+				<?php endif; ?>
+				<?php echo vgarco_icon( 'arrow-up-right', 'header-partner-arrow' ); ?>
+			</span>
+			<span class="sr-only"><?php esc_html_e( '(mở ở thẻ mới)', 'vgarco' ); ?></span>
+		</a>
+	<?php endif; ?>
 
 	<nav class="nav" id="main-nav" aria-label="<?php esc_attr_e( 'Điều hướng chính', 'vgarco' ); ?>">
 		<?php vgarco_render_primary_nav( vgarco_menu_tree( 'primary' ) ); ?>

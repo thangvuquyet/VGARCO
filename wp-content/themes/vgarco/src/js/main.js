@@ -80,6 +80,10 @@ function start() {
 	if ( load ) {
 		load().then( ( module ) => module.default?.() );
 	}
+
+	if ( document.querySelector( '[data-award]' ) ) {
+		import( './modules/awards.js' ).then( ( module ) => module.default?.() );
+	}
 }
 
 if ( document.readyState === 'loading' ) {

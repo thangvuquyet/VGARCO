@@ -11,6 +11,9 @@ $categories = vgarco_news_categories( $term ? (int) $term->term_id : 0 );
 $all_url    = get_post_type_archive_link( 'tin_tuc' ) ?: home_url( '/tin-tuc/' );
 $paged      = max( 1, (int) get_query_var( 'paged' ) );
 $pages      = (int) ( $wp_query->max_num_pages ?? 1 );
+$awards     = $term && $ids ? array_filter( array_combine( $ids, array_map( 'vgarco_award', $ids ) ) ) : array();
+$is_awards  = (bool) $awards;
+$intro      = $term ? trim( wp_strip_all_tags( (string) ( $term->description ?? '' ) ) ) : '';
 
 $trail = array( array( __( 'Trang chủ', 'vgarco' ), home_url( '/' ) ) );
 if ( $term ) {
@@ -35,55 +38,35 @@ vgarco_breadcrumb( $trail );
 		</nav>
 	</div>
 
-	<?php if ( $items ) : ?>
-		<div class="news-list">
+	<?php if ( $is_awards ) : ?>
+		<?php if ( '' !== $intro ) : ?>
+			<p class="award-intro"><?php echo esc_html( $intro ); ?></p>
+		<?php endif; ?>
+		<div class="award-list">
 			<?php foreach ( $items as $index => $item ) : ?>
-				<article class="news-row">
-					<a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['image_id'] > 0 ? '' : ' class="no-thumb"'; ?>>
-						<?php if ( $item['image_id'] > 0 ) : ?>
-							<figure>
-								<?php
-								echo vgarco_image(
-									$item['image_id'],
-									array(
-										'size'  => 'vg-480',
-										'sizes'    => '(min-width: 801px) 150px, (min-width: 601px) 96px, 100vw',
-										'alt'      => '',
-										'priority' => 0 === $index,
-									)
-								);
-								?>
-							</figure>
-						<?php endif; ?>
-						<div class="news-row-copy">
-							<?php if ( '' !== $item['category'] ) : ?>
-								<span class="eyebrow"><?php echo esc_html( $item['category'] ); ?></span>
-							<?php endif; ?>
-							<h2><?php echo esc_html( $item['title'] ); ?></h2>
-							<?php if ( '' !== $item['excerpt'] ) : ?>
-								<p><?php echo esc_html( $item['excerpt'] ); ?></p>
-							<?php endif; ?>
-						</div>
-						<div class="news-row-meta">
-							<time datetime="<?php echo esc_attr( $item['iso'] ); ?>"><?php echo esc_html( $item['date'] ); ?></time>
-							<?php if ( '' !== $item['topic'] ) : ?>
-								<small><?php echo esc_html( $item['topic'] ); ?></small>
-							<?php endif; ?>
-							<span class="row-arrow" aria-hidden="true"><?php echo vgarco_icon( 'arrow-up-right' ); ?></span>
-						</div>
-					</a>
-				</article>
+				<?php if ( isset( $awards[ $item['id'] ] ) ) : ?>
+					<?php get_template_part( 'template-parts/award', null, array( 'award' => $awards[ $item['id'] ], 'head' => true ) ); ?>
+				<?php else : ?>
+					<?php get_template_part( 'template-parts/cards/news-row', null, array( 'item' => $item, 'index' => $index ) ); ?>
+				<?php endif; ?>
 			<?php endforeach; ?>
 		</div>
-
-		<?php
-		echo vgarco_pagination(
-			$paged,
-			$pages,
-			static fn( int $page ): string => (string) get_pagenum_link( $page )
-		);
-		?>
+		<?php get_template_part( 'template-parts/award-lightbox' ); ?>
+	<?php elseif ( $items ) : ?>
+		<div class="news-list">
+			<?php foreach ( $items as $index => $item ) : ?>
+				<?php get_template_part( 'template-parts/cards/news-row', null, array( 'item' => $item, 'index' => $index ) ); ?>
+			<?php endforeach; ?>
+		</div>
 	<?php else : ?>
 		<p class="news-empty"><?php esc_html_e( 'Chưa có bài viết nào trong mục này.', 'vgarco' ); ?></p>
 	<?php endif; ?>
+
+	<?php
+	echo vgarco_pagination(
+		$paged,
+		$pages,
+		static fn( int $page ): string => (string) get_pagenum_link( $page )
+	);
+	?>
 </section>

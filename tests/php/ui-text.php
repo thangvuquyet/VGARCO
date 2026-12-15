@@ -58,6 +58,16 @@ same( 'làm sạch: chữ gốc một dòng thì gộp xuống dòng', 'Một ha
 same( 'làm sạch: giữ dấu < không phải thẻ', 'Dưới < 5 MB', vgarco_ui_clean( 'Dưới < 5 MB', 'Dưới 5 MB' ) );
 same( 'làm sạch: cắt ở 2000 ký tự', 2000, mb_strlen( vgarco_ui_clean( str_repeat( 'ă', 2100 ), 'x' ) ) );
 
+$about_php = (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/templates/about.php' );
+$rows_about = vgarco_ui_row_defaults( $about_php );
+same( 'chữ mẫu của bảng lặp: nhận đúng ô nhập của từng chữ (Hành trình ở Về công ty, Nguyên tắc ở Ban lãnh đạo)', array( 'hanh_trinh_moc', 'hanh_trinh_moc', 'nguyen_tac' ), array( $rows_about['Khởi đầu với 3SEVEN'] ?? '', $rows_about['Viêng Chăn, Lào'] ?? '', in_array( 'nguyen_tac', vgarco_ui_row_defaults( (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/templates/leadership.php' ) ), true ) ? 'nguyen_tac' : '' ) );
+check( 'chữ mẫu của bảng lặp: không lẫn chữ ngoài bảng (tiêu đề khối Hành trình)', ! isset( $rows_about['Hành trình'] ) && ! isset( $rows_about['Từng bước phát triển, qua những công trình và những lần cộng tác.'] ) );
+same( 'chữ mẫu của bảng lặp: dấu ngoặc trong chuỗi không làm lệch phần đếm ngoặc', array( 'a_b' => 'x' ), array_map( static fn() => 'x', array_flip( array_values( vgarco_ui_row_defaults( "<?php vgarco_field_rows( 'a_b', array( 'k' ), array( array( 'k' => __( 'Có (ngoặc mở', 'vgarco' ) ) ) ); \$z = __( 'Ngoài', 'vgarco' );" ) ) ) ) );
+$opt_core = vgarco_ui_option_defaults( (string) file_get_contents( ROOT . '/wp-content/plugins/vgarco-core/inc/helpers.php' ) );
+same( 'chữ mẫu của Cấu hình: nhận đúng tùy chọn gốc (chỉ số, đối tác đầu trang)', array( 'chi_so_gioi_thieu', 'doi_tac_dau_trang' ), array( $opt_core['Quốc gia có dự án'] ?? '', $opt_core['Đối tác tại CHLB Đức'] ?? '' ) );
+$about_all = vgarco_ui_strings_in( $about_php, 'vgarco' );
+check( 'mọi chữ mẫu của bảng lặp đều có trong danh mục chữ (pot)', array() === array_diff( array_keys( $rows_about ), $msgids ) && count( $rows_about ) >= 8 && count( $about_all ) > count( $rows_about ) );
+
 $front = vgarco_ui_field_defaults( (string) file_get_contents( ROOT . '/wp-content/themes/vgarco/front-page.php' ) );
 same( 'ô trang chủ: tìm được chữ mặc định của tiêu đề Về VGARCO', $heading, $front['gt_tieu_de'] ?? null );
 check( 'ô trang chủ: chữ mặc định nào cũng có trong pot', ! array_diff( $front, $msgids ) );

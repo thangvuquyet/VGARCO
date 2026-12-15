@@ -128,7 +128,7 @@ check( 'slug loại công trình chỉ gồm a-z, số, gạch ngang', 0 === cou
 check( '"Y tế" có trong danh sách (chưa có dự án nhưng phải tạo sẵn)', isset( $seed['loai_cong_trinh']['y-te'] ) );
 
 $groups = vgarco_field_groups();
-same( 'số nhóm trường (4 kiểu nội dung + 3 nhóm cấu hình + 7 nhóm trang)', 14, count( $groups ) );
+same( 'số nhóm trường (4 kiểu nội dung + khen thưởng + 3 nhóm cấu hình + 7 nhóm trang)', 15, count( $groups ) );
 
 $keys  = array();
 $names = array();

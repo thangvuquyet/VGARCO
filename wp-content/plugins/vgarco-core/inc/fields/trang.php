@@ -206,10 +206,10 @@ function vgarco_fields_page_about(): array {
 					'min'          => 0,
 					'max'          => 8,
 					'button_label' => 'Thêm mốc',
-					'instructions' => 'Theo đặc tả có 4 mốc. Để trống toàn bộ thì dùng 4 mốc mặc định.',
+					'instructions' => 'Một hàng hiện tối đa 4 mốc; có 3 mốc thì giãn đều 3 cột. Để trống toàn bộ thì dùng 4 mốc mặc định.',
 					'sub_fields'   => array(
-						$moc( 'nam', 'Năm', 'text', 'copy', array( 'maxlength' => 9, 'instructions' => 'Ví dụ: 2013 hoặc 2019–20.' ) ),
-						$moc( 'dong_phu', 'Ngày hoặc địa điểm', 'text', 'translate', array( 'instructions' => 'Ví dụ: 19.08.2013 hoặc Viêng Chăn, Lào.' ) ),
+						$moc( 'nam', 'Năm', 'text', 'copy', array( 'maxlength' => 16, 'instructions' => 'Ví dụ: 2013, 2019–20 hoặc 2024 ĐẾN NAY. Năm dài hơn 7 ký tự thì các mốc chuyển sang kiểu năm nằm riêng một dòng phía trên.' ) ),
+						$moc( 'dong_phu', 'Ngày hoặc địa điểm', 'text', 'translate', array( 'instructions' => 'Dòng chữ nhỏ dưới năm, ví dụ: 19.08.2013 hoặc Viêng Chăn, Lào. Để trống nếu không cần.' ) ),
 						$moc( 'tieu_de', 'Tiêu đề', 'text', 'translate' ),
 						$moc( 'mo_ta', 'Mô tả', 'textarea', 'translate', array( 'rows' => 3, 'new_lines' => '' ) ),
 					),
@@ -317,7 +317,7 @@ function vgarco_fields_page_leadership(): array {
 					'min'          => 0,
 					'max'          => 8,
 					'button_label' => 'Thêm nguyên tắc',
-					'instructions' => 'Theo đặc tả có 4 nguyên tắc. Để trống toàn bộ thì dùng 4 nguyên tắc mặc định.',
+					'instructions' => 'Một hàng hiện tối đa 4 nguyên tắc; có 3 nguyên tắc thì giãn đều 3 cột. Để trống toàn bộ thì dùng 4 nguyên tắc mặc định.',
 					'sub_fields'   => array(
 						$nt( 'tieu_de', 'Tiêu đề', 'text', 'translate' ),
 						$nt( 'mo_ta', 'Mô tả', 'textarea', 'translate', array( 'rows' => 2, 'new_lines' => '' ) ),

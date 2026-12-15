@@ -118,6 +118,7 @@ function vgarco_fields_cau_hinh(): array {
 	$m_abt   = vgarco_field_builder( 'opt_cs_about' );
 	$partner = vgarco_field_builder( 'opt_doi_tac' );
 	$story   = vgarco_field_builder( 'opt_cau_chuyen' );
+	$head_partner = vgarco_field_builder( 'opt_doi_tac_dau_trang' );
 
 	$metric_sub = static function ( Closure $b ): array {
 		return array(
@@ -169,7 +170,7 @@ function vgarco_fields_cau_hinh(): array {
 						'min'          => 0,
 						'max'          => 4,
 						'button_label' => 'Thêm chỉ số',
-						'instructions' => 'Đúng 4 chỉ số theo đặc tả.',
+						'instructions' => 'Tối đa 4 chỉ số, hiện theo thứ tự trong bảng.',
 						'sub_fields'   => $metric_sub( $m_abt ),
 					)
 				),
@@ -188,6 +189,36 @@ function vgarco_fields_cau_hinh(): array {
 							$partner( 'viet_tat', 'Viết tắt', 'text', 'copy', array( 'maxlength' => 4, 'instructions' => 'Hiển thị trong vòng tròn khi chưa có logo.' ) ),
 							$partner( 'mo_ta', 'Mô tả ngắn', 'text', 'translate' ),
 							$partner( 'logo', 'Logo', 'image', 'copy', array( 'return_format' => 'id', 'preview_size' => 'thumbnail', 'library' => 'all' ) ),
+						),
+					)
+				),
+				$o(
+					'doi_tac_dau_trang',
+					'Đối tác ở đầu trang',
+					'group',
+					'translate',
+					array(
+						'layout'       => 'block',
+						'instructions' => 'Nút cạnh logo VGARCO ở đầu mọi trang, bấm vào mở trang web của đối tác ở thẻ mới. Trên điện thoại chỉ hiện logo.',
+						'sub_fields'   => array(
+							$head_partner(
+								'hien',
+								'Hiển thị',
+								'select',
+								'copy',
+								array(
+									'choices'       => array(
+										'hien' => 'Hiện',
+										'an'   => 'Ẩn',
+									),
+									'default_value' => 'hien',
+									'return_format' => 'value',
+								)
+							),
+							$head_partner( 'ten', 'Tên đối tác', 'text', 'copy', array( 'placeholder' => 'FBN Studio', 'instructions' => 'Để trống là FBN Studio. Chưa chọn Logo thì dùng logo của đối tác cùng tên trong mục Khách hàng và đối tác.' ) ),
+							$head_partner( 'lien_ket', 'Trang web', 'url', 'copy', array( 'placeholder' => 'https://fbnstudio.de/', 'instructions' => 'Để trống là https://fbnstudio.de/' ) ),
+							$head_partner( 'dong_chu', 'Dòng chữ nhỏ', 'text', 'translate', array( 'placeholder' => 'Đối tác tại CHLB Đức', 'maxlength' => 40, 'instructions' => 'Hiện phía trên logo, chữ in hoa. Để trống là "Đối tác tại CHLB Đức".' ) ),
+							$head_partner( 'logo', 'Logo', 'image', 'copy', array( 'return_format' => 'id', 'preview_size' => 'thumbnail', 'library' => 'all', 'instructions' => 'Logo nền trong, ngang, rộng từ 300 điểm ảnh.' ) ),
 						),
 					)
 				),

@@ -50,6 +50,10 @@ msgstr ""
 msgid "Dự án trong hồ sơ năng lực"
 msgstr ""
 
+#: wp-content/plugins/vgarco-core/inc/helpers.php
+msgid "Đối tác tại CHLB Đức"
+msgstr ""
+
 #: wp-content/plugins/vgarco-core/inc/careers/apply-wp.php
 #, php-format
 msgid "Hồ sơ #%1$d (%2$s) đã lưu nhưng thư chưa gửi được. Hệ thống sẽ tự thử lại mỗi giờ (tối đa 3 lần)."

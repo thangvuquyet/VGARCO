@@ -15,7 +15,7 @@ foreach ( array( 'noi_lam_viec' => array( 'ha-noi' => 'Hà Nội', 'nghe-an' => 
 $images = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 3, 'fields' => 'ids' ) );
 $news   = array(
 	array( 'Từ ý tưởng đến một công trình có thể vận hành', 'tin-tuc-cong-ty' ),
-	array( 'Dấu ấn hợp tác trong các dự án quốc tế', 'thong-tin-bao-chi' ),
+	array( 'Dấu ấn hợp tác trong các dự án quốc tế', 'khen-thuong-vinh-danh' ),
 	array( 'Chia sẻ chuyên môn cùng đội ngũ VGARCO', 'su-kien' ),
 );
 foreach ( $news as $i => [ $title, $cat ] ) {

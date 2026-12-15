@@ -8,6 +8,7 @@ $article = vgarco_news_article( (int) get_queried_object_id() );
 $item    = $article['item'];
 $content = trim( $article['content'] );
 $url     = $item['url'];
+$award   = vgarco_award( (int) get_queried_object_id() );
 
 vgarco_breadcrumb(
 	array(
@@ -34,7 +35,7 @@ vgarco_breadcrumb(
 		</p>
 	</header>
 
-	<?php if ( $item['image_id'] > 0 ) : ?>
+	<?php if ( ! $award && $item['image_id'] > 0 ) : ?>
 		<figure class="news-article-cover">
 			<?php
 			echo vgarco_image(
@@ -73,9 +74,19 @@ vgarco_breadcrumb(
 			<?php if ( '' !== $article['lead'] ) : ?>
 				<p class="article-lead"><?php echo esc_html( $article['lead'] ); ?></p>
 			<?php endif; ?>
+			<?php if ( $award ) : ?>
+				<?php if ( '' !== $award['note'] && '' === $article['lead'] ) : ?>
+					<p class="article-lead"><?php echo esc_html( $award['note'] ); ?></p>
+				<?php endif; ?>
+				<?php get_template_part( 'template-parts/award', null, array( 'award' => $award ) ); ?>
+			<?php endif; ?>
 			<?php echo $content; ?>
 		</div>
 	</div>
+
+	<?php if ( $award ) : ?>
+		<?php get_template_part( 'template-parts/award-lightbox' ); ?>
+	<?php endif; ?>
 
 	<?php if ( $article['prev'] || $article['next'] ) : ?>
 		<nav class="news-article-nav" aria-label="<?php esc_attr_e( 'Bài viết khác', 'vgarco' ); ?>">

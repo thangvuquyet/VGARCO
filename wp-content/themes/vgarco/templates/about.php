@@ -150,12 +150,16 @@ vgarco_breadcrumb(
 			</div>
 			<p><?php echo esc_html( $t( 'hanh_trinh_mo_ta', __( 'Từng bước phát triển, qua những công trình và những lần cộng tác.', 'vgarco' ) ) ); ?></p>
 		</div>
+		<?php $meta_any = (bool) array_filter( array_column( $milestones, 'dong_phu' ), static fn( $v ) => '' !== $v ); ?>
 		<?php $year_width = $milestones ? max( array_map( static fn( $m ) => mb_strlen( (string) $m['nam'] ), $milestones ) ) : 0; ?>
 		<ol class="timeline<?php echo $year_width > 7 ? ' has-long' : ''; ?>" data-count="<?php echo esc_attr( (string) min( 4, count( $milestones ) ) ); ?>">
 			<?php foreach ( $milestones as $milestone ) : ?>
 				<li>
 					<span class="timeline-year"><?php echo esc_html( $milestone['nam'] ); ?></span>
 					<div>
+						<?php if ( '' === $milestone['dong_phu'] && $meta_any ) : ?>
+							<span class="timeline-meta is-empty" aria-hidden="true">&nbsp;</span>
+						<?php endif; ?>
 						<?php if ( '' !== $milestone['dong_phu'] ) : ?>
 							<?php if ( preg_match( '/^(\d{2})\.(\d{2})\.(\d{4})$/', $milestone['dong_phu'], $d ) ) : ?>
 								<time class="timeline-meta" datetime="<?php echo esc_attr( "{$d[3]}-{$d[2]}-{$d[1]}" ); ?>"><?php echo esc_html( $milestone['dong_phu'] ); ?></time>

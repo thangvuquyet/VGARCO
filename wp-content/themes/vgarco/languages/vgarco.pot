@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: vgarco\n"
 
-#: wp-content/themes/vgarco/footer.php
+#: wp-content/themes/vgarco/footer.php wp-content/themes/vgarco/header.php
 msgid "(mở ở thẻ mới)"
 msgstr ""
 
@@ -31,20 +31,25 @@ msgstr[1] ""
 msgid "© %s VGARCO"
 msgstr ""
 
-#: wp-content/themes/vgarco/front-page.php wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/front-page.php wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 #, php-format
 msgid "Ảnh %1$d / %2$d: %3$s"
+msgstr ""
+
+#: wp-content/themes/vgarco/template-parts/award.php
+#, php-format
+msgid "Ảnh %d"
 msgstr ""
 
 #: wp-content/themes/vgarco/inc/models.php
 msgid "Ảnh công trình"
 msgstr ""
 
-#: wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Ảnh tiếp theo"
 msgstr ""
 
-#: wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Ảnh trước"
 msgstr ""
 
@@ -307,6 +312,10 @@ msgstr ""
 msgid "Dự án"
 msgstr ""
 
+#: wp-content/themes/vgarco/template-parts/award.php
+msgid "Dự án được khen tặng"
+msgstr ""
+
 #: wp-content/themes/vgarco/front-page.php
 msgid "Dự án nổi bật"
 msgstr ""
@@ -421,7 +430,7 @@ msgstr ""
 msgid "Định hướng hoạt động tư vấn thiết kế, phối hợp chuyên môn và triển khai dự án của VGARCO."
 msgstr ""
 
-#: wp-content/themes/vgarco/header.php wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/header.php wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Đóng"
 msgstr ""
 
@@ -1341,7 +1350,7 @@ msgstr ""
 msgid "Xem ảnh %d"
 msgstr ""
 
-#: wp-content/themes/vgarco/template-parts/project-gallery.php
+#: wp-content/themes/vgarco/template-parts/award-lightbox.php wp-content/themes/vgarco/template-parts/project-gallery.php
 msgid "Xem ảnh lớn"
 msgstr ""
 
