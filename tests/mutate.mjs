@@ -100,7 +100,7 @@ const M = [
   ['lãnh đạo: dòng thành viên trống không bị bỏ', 'wp-content/themes/vgarco/inc/content.php',
     "if ( array_filter( $clean, static fn( $v ) => '' !== $v && null !== $v && 0 !== $v ) ) {", "if ( true ) {", 'pages'],
   ['lãnh đạo: họ tên không thoát HTML', 'wp-content/themes/vgarco/templates/leadership.php',
-    "<h2><?php echo esc_html( $member['ho_ten'] ); ?></h2>", "<h2><?php echo $member['ho_ten']; ?></h2>", 'pages'],
+    "<h3><?php echo esc_html( $member['ho_ten'] ); ?></h3>", "<h3><?php echo $member['ho_ten']; ?></h3>", 'pages'],
   ['lãnh đạo: vai trò trống vẫn in ô trống', 'wp-content/themes/vgarco/templates/leadership.php',
     "<?php if ( '' !== $member['vai_tro'] ) : ?>", "<?php if ( true ) : ?>", 'pages'],
   ['phòng ban: nhãn không bỏ dòng trống', 'wp-content/themes/vgarco/inc/content.php',

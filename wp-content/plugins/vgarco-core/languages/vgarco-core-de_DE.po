@@ -70,10 +70,6 @@ msgstr ""
 msgid "Dự án trong hồ sơ năng lực"
 msgstr "Projekte im Unternehmensportfolio"
 
-#: wp-content/plugins/vgarco-core/inc/helpers.php
-msgid "Đối tác tại CHLB Đức"
-msgstr "Partner in Deutschland"
-
 #: wp-content/plugins/vgarco-core/inc/careers/apply-wp.php
 #, php-format
 msgid "Hồ sơ #%1$d (%2$s) đã lưu nhưng thư chưa gửi được. Hệ thống sẽ tự thử lại mỗi giờ (tối đa 3 lần)."
@@ -103,6 +99,10 @@ msgstr "Praktikum"
 #: wp-content/plugins/vgarco-core/inc/careers/jobs.php
 msgid "Toàn thời gian"
 msgstr "Vollzeit"
+
+#: wp-content/plugins/vgarco-core/inc/helpers.php
+msgid "Trụ sở tại CHLB Đức"
+msgstr "Sitz in Deutschland"
 
 #: wp-content/plugins/vgarco-core/inc/careers/apply-wp.php
 msgid "VGARCO đã nhận hồ sơ ứng tuyển của bạn — {vi_tri}"

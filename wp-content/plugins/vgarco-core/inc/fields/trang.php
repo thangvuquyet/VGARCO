@@ -296,9 +296,9 @@ function vgarco_fields_page_leadership(): array {
 					'layout'       => 'block',
 					'min'          => 0,
 					'button_label' => 'Thêm thành viên',
-					'instructions' => 'Hiển thị theo đúng thứ tự ở đây. Kéo thả để đổi thứ tự. Để trống toàn bộ thì dùng thành viên mặc định trong hồ sơ.',
+					'instructions' => 'Người đầu tiên (thường là Giám đốc) hiện ở trên cùng; những người sau (ví dụ các Phó Giám đốc) hiện ở hàng dưới, có đường nối như sơ đồ tổ chức (đẹp nhất từ 1 đến 4 người). Kéo thả để đổi thứ tự. Để trống toàn bộ thì dùng thành viên mặc định trong hồ sơ.',
 					'sub_fields'   => array(
-						$tv( 'anh', 'Ảnh chân dung', 'image', 'copy', array( 'return_format' => 'id', 'preview_size' => 'medium', 'library' => 'all', 'instructions' => 'Không bắt buộc. Không có ảnh thì hiển thị chữ cái đầu của họ tên.' ) ),
+						$tv( 'anh', 'Ảnh chân dung', 'image', 'copy', array( 'return_format' => 'id', 'preview_size' => 'medium', 'library' => 'all', 'instructions' => 'Không bắt buộc. Ảnh được cắt thành hình tròn: nên dùng ảnh chân dung gần vuông, khuôn mặt ở giữa, phía trên. Không có ảnh thì hiển thị chữ cái đầu của họ tên.' ) ),
 						$tv( 'chuc_danh', 'Chức danh', 'text', 'translate', array( 'instructions' => 'Ví dụ: Giám đốc.' ) ),
 						$tv( 'ho_ten', 'Họ và tên', 'text', 'copy' ),
 						$tv( 'don_vi', 'Đơn vị', 'text', 'translate', array( 'instructions' => 'Để trống thì dùng tên công ty trong Cấu hình VGARCO.' ) ),

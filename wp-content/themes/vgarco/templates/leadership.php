@@ -65,33 +65,39 @@ vgarco_breadcrumb(
 
 <h1 class="sr-only"><?php esc_html_e( 'Ban lãnh đạo', 'vgarco' ); ?></h1>
 
-<?php foreach ( $members as $member ) : ?>
-	<?php
+<?php
+$leader_card = static function ( array $member, bool $is_head, int $index ) use ( $company, $initials ): void {
 	$photo = (int) $member['anh'];
 	$unit  = '' !== $member['don_vi'] ? $member['don_vi'] : $company;
 	?>
-	<section class="wrap leadership-content">
-		<?php if ( $photo > 0 ) : ?>
-			<figure class="leader-photo">
-				<?php
-				echo vgarco_image(
-					$photo,
-					array(
-						'size'  => 'vg-1200',
-						'sizes' => '(min-width: 701px) 40vw, 100vw',
-						'alt'   => trim( $member['chuc_danh'] . ' ' . $member['ho_ten'] ),
-					)
-				);
-				?>
-			</figure>
-		<?php else : ?>
-			<div class="leader-monogram" aria-hidden="true"><?php echo esc_html( $initials( $member['ho_ten'] ) ); ?><span>VGARCO<?php echo '' !== $member['chuc_danh'] ? ' / ' . esc_html( mb_strtoupper( $member['chuc_danh'] ) ) : ''; ?></span></div>
-		<?php endif; ?>
-		<div>
+	<article class="leader-card <?php echo $is_head ? 'leader-head' : 'leader-node'; ?>"<?php echo $is_head ? '' : ' style="--i:' . esc_attr( (string) $index ) . '"'; ?>>
+		<div class="leader-ring">
+			<?php if ( $photo > 0 ) : ?>
+				<figure class="leader-photo">
+					<?php
+					echo vgarco_image(
+						$photo,
+						array(
+							'size'  => 'vg-480',
+							'sizes' => $is_head ? '190px' : '130px',
+							'alt'   => trim( $member['chuc_danh'] . ' ' . $member['ho_ten'] ),
+						)
+					);
+					?>
+				</figure>
+			<?php else : ?>
+				<div class="leader-monogram" aria-hidden="true"><?php echo esc_html( $initials( $member['ho_ten'] ) ); ?></div>
+			<?php endif; ?>
+		</div>
+		<div class="leader-body">
 			<?php if ( '' !== $member['chuc_danh'] ) : ?>
 				<p class="eyebrow"><?php echo esc_html( $member['chuc_danh'] ); ?></p>
 			<?php endif; ?>
-			<h2><?php echo esc_html( $member['ho_ten'] ); ?></h2>
+			<?php if ( $is_head ) : ?>
+				<h2><?php echo esc_html( $member['ho_ten'] ); ?></h2>
+			<?php else : ?>
+				<h3><?php echo esc_html( $member['ho_ten'] ); ?></h3>
+			<?php endif; ?>
 			<p class="leadership-company"><?php echo esc_html( $unit ); ?></p>
 			<?php if ( '' !== $member['vai_tro'] ) : ?>
 				<p class="leadership-note"><?php echo esc_html( $member['vai_tro'] ); ?></p>
@@ -103,8 +109,29 @@ vgarco_breadcrumb(
 				</div>
 			<?php endif; ?>
 		</div>
+	</article>
+	<?php
+};
+$head  = array_shift( $members );
+$nodes = array_values( $members );
+$count = count( $nodes );
+?>
+
+<?php if ( null !== $head ) : ?>
+	<section class="wrap leadership-org">
+		<?php $leader_card( $head, true, 0 ); ?>
+		<?php if ( $count > 0 ) : ?>
+			<div class="leader-tree" data-count="<?php echo esc_attr( (string) min( 4, $count ) ); ?>"<?php echo $count > 4 ? ' data-lines="off"' : ''; ?>>
+				<span class="leader-tree-stem" aria-hidden="true"></span>
+				<span class="leader-tree-bar" aria-hidden="true"></span>
+				<span class="leader-tree-dot" aria-hidden="true"></span>
+				<?php foreach ( $nodes as $i => $node ) : ?>
+					<?php $leader_card( $node, false, (int) $i ); ?>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</section>
-<?php endforeach; ?>
+<?php endif; ?>
 
 <?php if ( $principles ) : ?>
 	<section class="wrap leadership-principles" aria-labelledby="principles-title">

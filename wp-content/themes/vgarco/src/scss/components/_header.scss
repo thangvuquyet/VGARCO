@@ -164,7 +164,7 @@
 .header-partner-label {
   display: none;
   margin-bottom: 0.125rem;
-  font-size: 0.5625rem;
+  font-size: 0.625rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.14em;
@@ -186,19 +186,19 @@
 
 .header-partner-logo {
   display: block;
-  width: 62px;
+  width: 80px;
   height: auto;
 
   @include up($bp-md) {
-    width: 76px;
+    width: 104px;
   }
 
   @include up($bp-nav) {
-    width: 72px;
+    width: 100px;
   }
 
   @include up($bp-xl) {
-    width: 84px;
+    width: 120px;
   }
 }
 

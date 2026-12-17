@@ -217,7 +217,7 @@ function vgarco_fields_cau_hinh(): array {
 							),
 							$head_partner( 'ten', 'Tên đối tác', 'text', 'copy', array( 'placeholder' => 'FBN Studio', 'instructions' => 'Để trống là FBN Studio. Chưa chọn Logo thì dùng logo của đối tác cùng tên trong mục Khách hàng và đối tác.' ) ),
 							$head_partner( 'lien_ket', 'Trang web', 'url', 'copy', array( 'placeholder' => 'https://fbnstudio.de/', 'instructions' => 'Để trống là https://fbnstudio.de/' ) ),
-							$head_partner( 'dong_chu', 'Dòng chữ nhỏ', 'text', 'translate', array( 'placeholder' => 'Đối tác tại CHLB Đức', 'maxlength' => 40, 'instructions' => 'Hiện phía trên logo, chữ in hoa. Để trống là "Đối tác tại CHLB Đức".' ) ),
+							$head_partner( 'dong_chu', 'Dòng chữ nhỏ', 'text', 'translate', array( 'placeholder' => 'Trụ sở tại CHLB Đức', 'maxlength' => 40, 'instructions' => 'Hiện phía trên logo, chữ in hoa. Để trống là "Trụ sở tại CHLB Đức".' ) ),
 							$head_partner( 'logo', 'Logo', 'image', 'copy', array( 'return_format' => 'id', 'preview_size' => 'thumbnail', 'library' => 'all', 'instructions' => 'Logo nền trong, ngang, rộng từ 300 điểm ảnh.' ) ),
 						),
 					)

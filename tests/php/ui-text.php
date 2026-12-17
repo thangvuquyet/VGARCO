@@ -64,7 +64,7 @@ same( 'chữ mẫu của bảng lặp: nhận đúng ô nhập của từng ch�
 check( 'chữ mẫu của bảng lặp: không lẫn chữ ngoài bảng (tiêu đề khối Hành trình)', ! isset( $rows_about['Hành trình'] ) && ! isset( $rows_about['Từng bước phát triển, qua những công trình và những lần cộng tác.'] ) );
 same( 'chữ mẫu của bảng lặp: dấu ngoặc trong chuỗi không làm lệch phần đếm ngoặc', array( 'a_b' => 'x' ), array_map( static fn() => 'x', array_flip( array_values( vgarco_ui_row_defaults( "<?php vgarco_field_rows( 'a_b', array( 'k' ), array( array( 'k' => __( 'Có (ngoặc mở', 'vgarco' ) ) ) ); \$z = __( 'Ngoài', 'vgarco' );" ) ) ) ) );
 $opt_core = vgarco_ui_option_defaults( (string) file_get_contents( ROOT . '/wp-content/plugins/vgarco-core/inc/helpers.php' ) );
-same( 'chữ mẫu của Cấu hình: nhận đúng tùy chọn gốc (chỉ số, đối tác đầu trang)', array( 'chi_so_gioi_thieu', 'doi_tac_dau_trang' ), array( $opt_core['Quốc gia có dự án'] ?? '', $opt_core['Đối tác tại CHLB Đức'] ?? '' ) );
+same( 'chữ mẫu của Cấu hình: nhận đúng tùy chọn gốc (chỉ số, đối tác đầu trang)', array( 'chi_so_gioi_thieu', 'doi_tac_dau_trang' ), array( $opt_core['Quốc gia có dự án'] ?? '', $opt_core['Trụ sở tại CHLB Đức'] ?? '' ) );
 $about_all = vgarco_ui_strings_in( $about_php, 'vgarco' );
 check( 'mọi chữ mẫu của bảng lặp đều có trong danh mục chữ (pot)', array() === array_diff( array_keys( $rows_about ), $msgids ) && count( $rows_about ) >= 8 && count( $about_all ) > count( $rows_about ) );
 
